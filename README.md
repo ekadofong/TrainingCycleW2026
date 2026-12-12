@@ -7,7 +7,9 @@ off sessions and log loads.
 then *Share → Add to Home Screen* (iPhone) or *⋮ → Install app* (Android).
 
 ## How it works
-- Pick **Tom** or **Erin**; the app opens on today's session.
+- Pick **Tom** or **Erin**; the app opens on today's session. Days run as a
+  fixed sequence (Day 1–7, Day 1 = the sheet's Monday workout) from the start
+  date; a missed day is skipped, not pushed back.
 - Tap the circle to check off an exercise, or **✓ All** for a whole block.
 - Loaded exercises (hangs, pull-ups, lifts) get one row per set: **− / +**
   change the load by 2.5 lb (negative = assistance), pick RPE, tick the set.
@@ -16,7 +18,7 @@ then *Share → Add to Home Screen* (iPhone) or *⋮ → Install app* (Android).
 - **Check-in** sliders: fingers, back, fatigue (0–10).
 - Works with no signal; syncs to the Google Sheet when back online.
   One-time sync setup: [`apps-script/SETUP.md`](apps-script/SETUP.md).
-- ⚙︎ settings: block start date (first day of week 1; default Sat Dec 12, 2026), sync URL, passcode, CSV export.
+- ⚙︎ settings: block start date (Day 1 of week 1; default Sat Dec 12, 2026), sync URL, passcode, CSV export.
 
 ## Layout
 | Path | What |
@@ -44,12 +46,12 @@ Same days and gyms as Tom so you can train together; different content where
 her goals differ (finger strength, power endurance, route reading; no easy
 rope volume):
 
-| Day | Tom | Erin |
+| Plan day | Tom | Erin |
 |---|---|---|
-| Mon | Max hangs + limit bouldering + core | Same, her loads (+15 lb start) |
-| Tue | Easy ropes | Route reading + onsight attempts — swap belays |
-| Wed | Weighted pulling + RDLs | Same session, her loads |
-| Thu | Dynamic bouldering | Open-hand max hangs (20 mm) + 4×4s; optional dynamic moves with Tom |
-| Fri | Recovery mobility | Same |
-| Sat | Easy ropes + repeaters | Route reading + hard routes, then repeaters together |
-| Sun | Rest | Rest |
+| 1 | Max hangs + limit bouldering + core | Same, her loads (+15 lb start) |
+| 2 | Easy ropes | Route reading + onsight attempts — swap belays |
+| 3 | Weighted pulling + RDLs | Same session, her loads |
+| 4 | Dynamic bouldering | Open-hand max hangs (20 mm) + 4×4s; optional dynamic moves with Tom |
+| 5 | Recovery mobility | Same |
+| 6 | Easy ropes + repeaters | Route reading + hard routes, then repeaters together |
+| 7 | Rest | Rest |

@@ -115,7 +115,7 @@ const LS = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
 };
-const DEFAULT_START = "2026-12-12";  // block started Sat Dec 12; weeks run Sat–Fri
+const DEFAULT_START = "2026-12-12";  // Day 1 = Sat Dec 12; fixed calendar, 7-day cycle
 let settings = LS.get("ct.settings", { climber: "Tom", start: DEFAULT_START, url: "", pass: "" });
 if (!settings.startSetByUser) settings.start = DEFAULT_START; // phones that saved the old default move to the new one
 let logs = LS.get("ct.logs", {});        // "Tom|2026-12-14" -> {items:{key:{done,note,sets:[{load,rpe,done}]}}, checkin:{}}
@@ -130,8 +130,9 @@ function todayStr(d = new Date()) {
 }
 function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
 function addDays(s, n) { const d = parseDate(s); d.setDate(d.getDate() + n); return todayStr(d); }
-function dayIndex(s) { return (parseDate(s).getDay() + 6) % 7; }
-function weekOf(s) { return Math.floor((parseDate(s) - parseDate(settings.start)) / 864e5 / 7) + 1; }
+// Plan days are a fixed sequence from the block start: start date = Day 1 (the sheet's "Monday" workout).
+function dayIndex(s) { const n = Math.round((parseDate(s) - parseDate(settings.start)) / 864e5); return ((n % 7) + 7) % 7; }
+function weekOf(s) { return Math.floor(Math.round((parseDate(s) - parseDate(settings.start)) / 864e5) / 7) + 1; }
 function recKey(c = settings.climber, d = viewDate) { return `${c}|${d}`; }
 function rec(c, d) {
   const k = recKey(c, d);
@@ -193,7 +194,7 @@ function render() {
   const d = parseDate(viewDate);
   document.getElementById("dlabel").textContent =
     (viewDate === todayStr() ? "Today · " : "") + d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
-  document.getElementById("wlabel").textContent = wk ? `Week ${w} · ${wk.title}` : `Outside the 4-week block (week ${w})`;
+  document.getElementById("wlabel").textContent = wk ? `Week ${w} · Day ${dayIndex(viewDate) + 1} · ${wk.title}` : `Outside the 4-week block (week ${w})`;
   renderSync();
 
   const main = document.getElementById("main");
@@ -310,7 +311,7 @@ function renderSync() {
 function rowsFor(k) {
   const [climber, date] = k.split("|");
   const p = plans[climber];
-  const w = Math.floor((parseDate(date) - parseDate(settings.start)) / 864e5 / 7) + 1;
+  const w = weekOf(date);
   const wk = p.weeks.find(x => x.week === w);
   const day = wk && wk.days.find(d => d.day === DAYS[dayIndex(date)]);
   const byKey = Object.fromEntries((day ? day.items : []).map(i => [i.key, i]));
@@ -334,7 +335,7 @@ function rowsFor(k) {
         load: "", rpe: "", note: it.note || "", item_done: !!it.done });
     }
   }
-  return { climber, date, week: w, day: DAYS[dayIndex(date)], rows, checkin: r.checkin || {} };
+  return { climber, date, week: w, day: `Day ${dayIndex(date) + 1}`, rows, checkin: r.checkin || {} };
 }
 
 async function flush() {

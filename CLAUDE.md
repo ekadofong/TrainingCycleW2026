@@ -11,8 +11,9 @@
   user for the sheet link if you need to read it.
 
 ## "What's the plan for today?"
-1. Work out the week from the block start date (Sat Dec 12, 2026, so weeks run Sat–Fri; check the app's ⚙︎ if changed)
-   and today's weekday.
+1. Days are a fixed calendar sequence, not weekdays: Day 1 (the sheet's "Monday"
+   workout) = Sat Dec 12, 2026; days since start → week = days//7 + 1, day = days%7 + 1.
+   Missed days are skipped, never pushed back. (Check the app's ⚙︎ if the start changed.)
 2. Give that day's session for both climbers from `plan/*_plan.md`: shared
    structure first, then per-climber loads/notes.
 3. If logs are available, apply these adjustments per climber and say why:

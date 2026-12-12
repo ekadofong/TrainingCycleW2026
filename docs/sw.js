@@ -1,6 +1,6 @@
 // Offline support: network first for the app's own files (so plan updates show up),
 // falling back to the cached copy in the gym with no signal.
-const CACHE = "climb-log-v2";
+const CACHE = "climb-log-v3";
 const SHELL = ["./", "index.html", "plans/tom.json", "plans/erin.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
