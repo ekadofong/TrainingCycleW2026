@@ -1,0 +1,27 @@
+# Climbing training — Tom & Erin
+
+## Source of truth
+- Plan: `resources/tom_4_week_checklist.xlsx` (Tom), including its mobility.
+  Erin's plan is derived from it by `plan/build_plans.py` (same days/gyms as Tom,
+  her loads, emphasis on finger strength, power endurance, route reading; no easy
+  rope volume). Readable versions: `plan/tom_plan.md`, `plan/erin_plan.md`.
+- After any plan change: run `python3 plan/build_plans.py` and commit the
+  regenerated `docs/plans/*.json` and `plan/*_plan.md`.
+- Logs: the Google Sheet the app syncs to (tabs **Log** and **Checkins**). Ask the
+  user for the sheet link if you need to read it.
+
+## "What's the plan for today?"
+1. Work out the week from the block start date (Monday of week 1; ask if unknown)
+   and today's weekday.
+2. Give that day's session for both climbers from `plan/*_plan.md`: shared
+   structure first, then per-climber loads/notes.
+3. If logs are available, apply these adjustments per climber and say why:
+   - Finger soreness ≥3/10 on 2 consecutive mornings, or any pulley/elbow pain →
+     cut finger loading (fewer sets / easier load), consider an early deload.
+   - Back symptoms worsened → lighter or omit RDLs; supported core only.
+   - Max hangs: add load only when every set was clean (RPE ≤ ~7.5); never to failure.
+   - Missed session: don't make it up; continue with the next day.
+
+## App
+`docs/` is a static app served by GitHub Pages. No build step. Sync backend:
+`apps-script/Code.gs`. Keep it dependency-free.

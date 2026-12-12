@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Climb Log">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Climb Log</title>
+<style>
+  :root { --bg:#f6f7f5; --card:#fff; --ink:#18201a; --mute:#6b746d; --line:#e3e7e2;
+          --acc:#15803d; --acc2:#dcfce7; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1410; --card:#18201a; --ink:#e8efe9; --mute:#93a096; --line:#2a352d;
+            --acc:#4ade80; --acc2:#163222; --warn:#f59e0b; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--ink); padding-bottom:80px; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg);
+           padding:calc(env(safe-area-inset-top) + 8px) 12px 8px; border-bottom:1px solid var(--line); }
+  .row { display:flex; align-items:center; gap:8px; }
+  .who { display:flex; gap:6px; }
+  .who button { flex:1; padding:8px 14px; border-radius:999px; border:1px solid var(--line);
+                background:var(--card); color:var(--ink); font-weight:600; font-size:15px; }
+  .who button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .datebar { margin-top:8px; justify-content:space-between; }
+  .datebar button { background:none; border:none; color:var(--acc); font-size:26px; padding:0 10px; }
+  .datebar .mid { text-align:center; flex:1; }
+  .datebar .d { font-weight:700; }
+  .datebar .w { color:var(--mute); font-size:13px; }
+  .sync { font-size:12px; color:var(--mute); text-align:center; margin-top:4px; }
+  .sync.bad { color:var(--warn); }
+  main { padding:12px; max-width:640px; margin:auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:12px; }
+  .summary h2 { margin:0 0 4px; font-size:18px; }
+  .summary p { margin:0; color:var(--mute); font-size:14px; }
+  .check3 label { display:flex; align-items:center; gap:10px; font-size:14px; margin:6px 0; }
+  .check3 span.n { width:60px; } .check3 b { width:24px; text-align:right; }
+  .check3 input { flex:1; accent-color:var(--acc); }
+  .block h3 { margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); }
+  .block .bh { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .block .bh button { font-size:13px; border:1px solid var(--line); background:none; color:var(--acc);
+                      border-radius:8px; padding:4px 10px; }
+  .item { border-top:1px solid var(--line); padding:10px 0; }
+  .item:first-of-type { border-top:none; }
+  .ih { display:flex; gap:10px; align-items:flex-start; }
+  .tick { flex:none; width:30px; height:30px; border-radius:50%; border:2px solid var(--line);
+          background:none; color:#fff; font-size:17px; line-height:1; }
+  .tick.on { background:var(--acc); border-color:var(--acc); }
+  .item.done .name { color:var(--mute); text-decoration:line-through; }
+  .name { font-weight:600; }
+  .opt { font-size:11px; color:var(--mute); border:1px solid var(--line); border-radius:6px; padding:0 5px; margin-left:4px; }
+  .rx { font-size:14px; }
+  .nt { font-size:12px; color:var(--mute); }
+  .sets { margin:8px 0 0 40px; }
+  .set { display:flex; align-items:center; gap:6px; margin:5px 0; }
+  .set .sn { width:22px; font-size:12px; color:var(--mute); }
+  .set button.pm { width:36px; height:36px; border-radius:8px; border:1px solid var(--line);
+                   background:var(--bg); color:var(--ink); font-size:20px; }
+  .set input { width:64px; height:36px; text-align:center; font-size:16px; border-radius:8px;
+               border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  .set select { height:36px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; }
+  .set .tick { width:28px; height:28px; font-size:15px; }
+  .lbl { font-size:11px; color:var(--mute); }
+  .notebtn { margin:6px 0 0 40px; font-size:12px; background:none; border:none; color:var(--acc); padding:0; }
+  textarea { width:calc(100% - 40px); margin:6px 0 0 40px; min-height:54px; border-radius:8px;
+             border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:14px; padding:6px; }
+  .muted { color:var(--mute); font-size:14px; }
+  .fab { position:fixed; right:14px; bottom:calc(env(safe-area-inset-bottom) + 14px); width:48px; height:48px;
+         border-radius:50%; border:none; background:var(--card); box-shadow:0 2px 8px rgba(0,0,0,.25); font-size:22px; color:var(--ink); }
+  dialog { border:none; border-radius:14px; background:var(--card); color:var(--ink); width:min(92vw,420px); }
+  dialog label { display:block; font-size:13px; color:var(--mute); margin-top:10px; }
+  dialog input { width:100%; padding:8px; font-size:16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  dialog .btns { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  dialog .btns button { flex:1; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:15px; }
+  dialog .btns button.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+</style>
+</head>
+<body>
+<header>
+  <div class="who" id="who"></div>
+  <div class="row datebar">
+    <button id="prev" aria-label="Previous day">‹</button>
+    <div class="mid"><div class="d" id="dlabel"></div><div class="w" id="wlabel"></div></div>
+    <button id="next" aria-label="Next day">›</button>
+  </div>
+  <div class="sync" id="sync"></div>
+</header>
+<main id="main"></main>
+<button class="fab" id="gear" aria-label="Settings">⚙︎</button>
+
+<dialog id="settings">
+  <h3 style="margin:0">Settings</h3>
+  <label>Block start (Monday of week 1)<input id="s-start" type="date"></label>
+  <label>Sync URL (Google Apps Script web app)<input id="s-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  <label>Passcode<input id="s-pass" type="password" autocomplete="off"></label>
+  <div class="btns">
+    <button id="s-export">Export CSV</button>
+    <button id="s-pull">Pull from sheet</button>
+  </div>
+  <div class="btns">
+    <button id="s-cancel">Cancel</button>
+    <button id="s-save" class="pri">Save</button>
+  </div>
+</dialog>
+
+<script>
+const CLIMBERS = ["Tom", "Erin"];
+const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const LS = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+};
+let settings = LS.get("ct.settings", { climber: "Tom", start: "2026-12-14", url: "", pass: "" });
+let logs = LS.get("ct.logs", {});        // "Tom|2026-12-14" -> {items:{key:{done,note,sets:[{load,rpe,done}]}}, checkin:{}}
+let dirty = new Set(LS.get("ct.dirty", []));
+const plans = {};
+let viewDate = todayStr();
+let syncState = "";
+
+function todayStr(d = new Date()) {
+  const z = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+}
+function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function addDays(s, n) { const d = parseDate(s); d.setDate(d.getDate() + n); return todayStr(d); }
+function dayIndex(s) { return (parseDate(s).getDay() + 6) % 7; }
+function weekOf(s) { return Math.floor((parseDate(s) - parseDate(settings.start)) / 864e5 / 7) + 1; }
+function recKey(c = settings.climber, d = viewDate) { return `${c}|${d}`; }
+function rec(c, d) {
+  const k = recKey(c, d);
+  return logs[k] || (logs[k] = { items: {}, checkin: {} });
+}
+function itemRec(key) {
+  const r = rec();
+  return r.items[key] || (r.items[key] = { done: false, note: "", sets: [] });
+}
+function save() {
+  dirty.add(recKey());
+  LS.set("ct.logs", logs); LS.set("ct.dirty", [...dirty]);
+  scheduleSync();
+}
+
+async function loadPlans() {
+  for (const c of CLIMBERS) {
+    const r = await fetch(`plans/${c.toLowerCase()}.json`);
+    plans[c] = await r.json();
+  }
+}
+function dayPlan() {
+  const p = plans[settings.climber];
+  const w = weekOf(viewDate);
+  const wk = p && p.weeks.find(x => x.week === w);
+  if (!wk) return { w, wk: null, day: null };
+  return { w, wk, day: wk.days.find(d => d.day === DAYS[dayIndex(viewDate)]) };
+}
+
+// Last logged load for an exercise (any earlier date), per set number.
+function lastLoads(key) {
+  const prefix = settings.climber + "|";
+  const dates = Object.keys(logs).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length))
+    .filter(d => d < viewDate).sort().reverse();
+  for (const d of dates) {
+    const it = logs[prefix + d].items[key];
+    if (it && it.sets.some(s => s && s.load !== "" && s.load != null)) return it.sets.map(s => s && s.load);
+  }
+  return null;
+}
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "class") e.className = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+
+function render() {
+  const who = document.getElementById("who");
+  who.replaceChildren(...CLIMBERS.map(c => el("button", {
+    class: c === settings.climber ? "on" : "", onclick: () => { settings.climber = c; LS.set("ct.settings", settings); render(); }
+  }, c)));
+  const { w, wk, day } = dayPlan();
+  const d = parseDate(viewDate);
+  document.getElementById("dlabel").textContent =
+    (viewDate === todayStr() ? "Today · " : "") + d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+  document.getElementById("wlabel").textContent = wk ? `Week ${w} · ${wk.title}` : `Outside the 4-week block (week ${w})`;
+  renderSync();
+
+  const main = document.getElementById("main");
+  main.replaceChildren();
+  if (!day) {
+    main.append(el("div", { class: "card muted" }, "No plan for this date. Check the block start date in ⚙︎ settings."));
+    return;
+  }
+  main.append(el("div", { class: "card summary" }, el("h2", {}, day.summary), wk.note ? el("p", {}, wk.note) : null));
+  main.append(checkinCard());
+
+  // group items by block, keeping order
+  const groups = [];
+  for (const it of day.items) {
+    let g = groups.find(g => g.block === it.block);
+    if (!g) groups.push(g = { block: it.block, items: [] });
+    g.items.push(it);
+  }
+  for (const g of groups) main.append(blockCard(g));
+}
+
+function checkinCard() {
+  const ci = rec().checkin;
+  const row = (k, label) => {
+    const val = el("b", {}, ci[k] ?? "–");
+    const inp = el("input", { type: "range", min: 0, max: 10, step: 1, value: ci[k] ?? 0,
+      oninput: e => { ci[k] = +e.target.value; val.textContent = ci[k]; },
+      onchange: () => save() });
+    return el("label", {}, el("span", { class: "n" }, label), inp, val);
+  };
+  return el("div", { class: "card check3" },
+    el("div", { class: "lbl" }, "CHECK-IN (0–10)"),
+    row("fingers", "Fingers"), row("back", "Back"), row("fatigue", "Fatigue"));
+}
+
+function blockCard(g) {
+  const done = g.items.filter(i => itemRec(i.key).done).length;
+  const card = el("div", { class: "card block" },
+    el("div", { class: "bh" },
+      el("h3", {}, `${g.block} · ${done}/${g.items.length}`),
+      g.items.length > 1 ? el("button", { onclick: () => {
+        const all = g.items.every(i => itemRec(i.key).done);
+        g.items.forEach(i => itemRec(i.key).done = !all);
+        save(); render();
+      } }, g.items.every(i => itemRec(i.key).done) ? "Clear" : "✓ All") : null));
+  for (const it of g.items) card.append(itemView(it));
+  return card;
+}
+
+function itemView(it) {
+  const r = itemRec(it.key);
+  const box = el("div", { class: "item" + (r.done ? " done" : "") });
+  box.append(el("div", { class: "ih" },
+    el("button", { class: "tick" + (r.done ? " on" : ""), "aria-label": "done",
+      onclick: () => { r.done = !r.done; save(); render(); } }, r.done ? "✓" : ""),
+    el("div", {},
+      el("div", { class: "name" }, it.name, it.optional ? el("span", { class: "opt" }, "optional") : null),
+      el("div", { class: "rx" }, it.rx || ""),
+      it.notes ? el("div", { class: "nt" }, it.notes) : null)));
+
+  if (it.sets) {
+    const prev = lastLoads(it.key);
+    const sets = el("div", { class: "sets" },
+      el("div", { class: "lbl" }, "LOAD ±lb (− = assistance)" + (prev ? " · last time shown greyed" : "") + " · RPE"));
+    for (let i = 0; i < it.sets; i++) {
+      const s = r.sets[i] || (r.sets[i] = { load: "", rpe: "", done: false });
+      const ph = prev ? (prev[i] ?? prev.filter(x => x !== "" && x != null).slice(-1)[0] ?? "") : "";
+      const inp = el("input", { type: "text", inputmode: "decimal", value: s.load, placeholder: ph,
+        onchange: e => { s.load = e.target.value.trim(); save(); } });
+      const bump = d => {
+        const base = s.load !== "" ? parseFloat(s.load) : (ph !== "" ? parseFloat(ph) : 0);
+        s.load = String(Math.round(((isNaN(base) ? 0 : base) + d) * 10) / 10);
+        inp.value = s.load; save();
+      };
+      const rpe = el("select", { onchange: e => { s.rpe = e.target.value; save(); } },
+        el("option", { value: "" }, "RPE"),
+        ...[5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10].map(v => {
+          const o = el("option", { value: v }, String(v)); if (String(v) === String(s.rpe)) o.selected = true; return o;
+        }));
+      const tick = el("button", { class: "tick" + (s.done ? " on" : ""), "aria-label": `set ${i + 1} done`,
+        onclick: () => {
+          s.done = !s.done;
+          if (s.done && s.load === "" && ph !== "") s.load = String(ph);
+          r.done = r.sets.slice(0, it.sets).every(x => x && x.done);
+          save(); render();
+        } }, s.done ? "✓" : "");
+      sets.append(el("div", { class: "set" },
+        el("span", { class: "sn" }, `S${i + 1}`),
+        el("button", { class: "pm", onclick: () => bump(-2.5) }, "−"), inp,
+        el("button", { class: "pm", onclick: () => bump(2.5) }, "+"), rpe, tick));
+    }
+    box.append(sets);
+  }
+
+  const ta = el("textarea", { placeholder: "Note (reps actually done, grade, how it felt…)",
+    oninput: e => { r.note = e.target.value; }, onchange: () => save() });
+  ta.value = r.note || "";
+  if (!r.note) ta.style.display = "none";
+  box.append(el("button", { class: "notebtn", onclick: () => { ta.style.display = ""; ta.focus(); } },
+    r.note ? "" : "+ note"), ta);
+  return box;
+}
+
+// ---------------------------------------------------------------- sync
+let syncTimer = null;
+function scheduleSync() { clearTimeout(syncTimer); syncTimer = setTimeout(flush, 1500); renderSync(); }
+function renderSync() {
+  const s = document.getElementById("sync");
+  if (!settings.url) { s.textContent = "Saved on this phone · sync not set up (⚙︎)"; s.className = "sync"; return; }
+  if (syncState === "error") { s.textContent = `Saved on phone · ${dirty.size} day(s) waiting to sync`; s.className = "sync bad"; return; }
+  s.textContent = dirty.size ? `Syncing ${dirty.size} day(s)…` : "Synced ✓"; s.className = "sync";
+}
+
+function rowsFor(k) {
+  const [climber, date] = k.split("|");
+  const p = plans[climber];
+  const w = Math.floor((parseDate(date) - parseDate(settings.start)) / 864e5 / 7) + 1;
+  const wk = p.weeks.find(x => x.week === w);
+  const day = wk && wk.days.find(d => d.day === DAYS[dayIndex(date)]);
+  const byKey = Object.fromEntries((day ? day.items : []).map(i => [i.key, i]));
+  const r = logs[k];
+  const rows = [];
+  for (const [key, it] of Object.entries(r.items)) {
+    const meta = byKey[key] || { name: key, block: "" };
+    const sets = (it.sets || []).filter(Boolean);
+    const touched = it.done || it.note || sets.some(s => s.done || s.load !== "" || s.rpe !== "");
+    if (!touched) continue;
+    if (sets.some(s => s.done || s.load !== "" || s.rpe !== "")) {
+      let first = true;
+      sets.forEach((s, i) => {
+        if (!(s.done || s.load !== "" || s.rpe !== "")) return;
+        rows.push({ item_key: key, exercise: meta.name, block: meta.block, set: i + 1,
+          done: !!s.done, load: s.load, rpe: s.rpe, note: first ? it.note || "" : "", item_done: !!it.done });
+        first = false;
+      });
+    } else {
+      rows.push({ item_key: key, exercise: meta.name, block: meta.block, set: "", done: !!it.done,
+        load: "", rpe: "", note: it.note || "", item_done: !!it.done });
+    }
+  }
+  return { climber, date, week: w, day: DAYS[dayIndex(date)], rows, checkin: r.checkin || {} };
+}
+
+async function flush() {
+  if (!settings.url || !dirty.size || !navigator.onLine) { renderSync(); return; }
+  for (const k of [...dirty]) {
+    try {
+      const body = JSON.stringify({ pass: settings.pass, action: "saveDay", ...rowsFor(k) });
+      const res = await fetch(settings.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || "sync failed");
+      dirty.delete(k); LS.set("ct.dirty", [...dirty]); syncState = "";
+    } catch (e) { console.warn(e); syncState = "error"; break; }
+  }
+  renderSync();
+}
+
+async function pull() {
+  if (!settings.url) return;
+  try {
+    for (const c of CLIMBERS) {
+      const res = await fetch(`${settings.url}?action=all&climber=${encodeURIComponent(c)}&pass=${encodeURIComponent(settings.pass)}`);
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error);
+      const fresh = {};
+      for (const r of j.rows) {
+        const k = `${c}|${r.date}`;
+        if (dirty.has(k)) continue;
+        const R = fresh[k] || (fresh[k] = { items: {}, checkin: {} });
+        const it = R.items[r.item_key] || (R.items[r.item_key] = { done: false, note: "", sets: [] });
+        it.done = it.done || r.item_done === true || r.item_done === "TRUE";
+        if (r.note) it.note = r.note;
+        if (r.set !== "" && r.set != null) it.sets[+r.set - 1] = { load: String(r.load ?? ""), rpe: String(r.rpe ?? ""), done: r.done === true || r.done === "TRUE" };
+        else it.done = r.done === true || r.done === "TRUE";
+      }
+      for (const ci of j.checkins) {
+        const k = `${c}|${ci.date}`;
+        if (dirty.has(k)) continue;
+        const R = fresh[k] || (fresh[k] = { items: {}, checkin: {} });
+        for (const f of ["fingers", "back", "fatigue"]) if (ci[f] !== "" && ci[f] != null) R.checkin[f] = +ci[f];
+      }
+      Object.assign(logs, fresh);
+    }
+    LS.set("ct.logs", logs); syncState = "";
+  } catch (e) { console.warn(e); syncState = "error"; }
+  render();
+}
+
+function exportCSV() {
+  const lines = [["climber","date","week","day","block","exercise","set","done","load","rpe","note","fingers","back","fatigue"].join(",")];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  for (const k of Object.keys(logs).sort()) {
+    const r = rowsFor(k), ci = r.checkin;
+    for (const x of r.rows) lines.push([r.climber, r.date, r.week, r.day, x.block, x.exercise, x.set, x.done, x.load, x.rpe, x.note, ci.fingers, ci.back, ci.fatigue].map(q).join(","));
+  }
+  const a = el("a", { href: URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })), download: `climb-log-${todayStr()}.csv` });
+  document.body.append(a); a.click(); a.remove();
+}
+
+// ---------------------------------------------------------------- wiring
+document.getElementById("prev").onclick = () => { viewDate = addDays(viewDate, -1); render(); };
+document.getElementById("next").onclick = () => { viewDate = addDays(viewDate, 1); render(); };
+document.getElementById("dlabel").onclick = () => { viewDate = todayStr(); render(); };
+const dlg = document.getElementById("settings");
+document.getElementById("gear").onclick = () => {
+  document.getElementById("s-start").value = settings.start;
+  document.getElementById("s-url").value = settings.url;
+  document.getElementById("s-pass").value = settings.pass;
+  dlg.showModal();
+};
+document.getElementById("s-cancel").onclick = () => dlg.close();
+document.getElementById("s-save").onclick = () => {
+  settings.start = document.getElementById("s-start").value || settings.start;
+  settings.url = document.getElementById("s-url").value.trim();
+  settings.pass = document.getElementById("s-pass").value;
+  LS.set("ct.settings", settings); dlg.close(); render(); pull().then(flush);
+};
+document.getElementById("s-export").onclick = exportCSV;
+document.getElementById("s-pull").onclick = () => { dlg.close(); pull(); };
+window.addEventListener("online", flush);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { viewDate = viewDate; flush(); } });
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+loadPlans().then(() => { render(); pull().then(flush); });
+</script>
+</body>
+</html>

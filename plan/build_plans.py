@@ -1,0 +1,211 @@
+"""Build the app's plan files from Tom's spreadsheet.
+
+Source of truth: resources/tom_4_week_checklist.xlsx (including its mobility).
+
+Erin's plan is derived from Tom's: same days and same gyms so the two can train
+together, with her own loads and an emphasis on finger strength, power endurance
+and route reading (no easy/ARC rope volume).
+
+Run:  python3 plan/build_plans.py
+Writes: docs/plans/tom.json, docs/plans/erin.json, plan/erin_plan.md, plan/tom_plan.md
+"""
+
+import json
+import re
+import warnings
+from pathlib import Path
+
+import openpyxl
+
+warnings.filterwarnings("ignore")
+ROOT = Path(__file__).resolve().parent.parent
+XLSX = ROOT / "resources" / "tom_4_week_checklist.xlsx"
+OUT = ROOT / "docs" / "plans"
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:48]
+
+
+def parse_sets(block, rx):
+    """Number of set rows to log: for fingerboard/strength items with 'N ×' prescriptions."""
+    if block not in ("Fingerboard", "Strength"):
+        return None
+    m = re.match(r"\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*×", rx or "")
+    if not m:
+        return None
+    return int(m.group(2) or m.group(1))
+
+
+def read_tom():
+    wb = openpyxl.load_workbook(XLSX)
+    weeks = []
+    for w in range(1, 5):
+        ws = wb[f"Week {w}"]
+        title = ws["A1"].value.split("|")[-1].strip().title()
+        days = []
+        cur = None
+        for row in ws.iter_rows(min_row=8, values_only=True):
+            check, day, block, ex, rx, _a, _b, _c, notes, typ = row[:10]
+            if block == "DAY SUMMARY":
+                cur = {"day": day.title(), "summary": ex, "items": []}
+                days.append(cur)
+                continue
+            if check != "☐" or cur is None:
+                continue
+            cur["items"].append({
+                "block": block,
+                "name": ex,
+                "rx": rx,
+                "notes": re.sub(r"(?i)log (individual sets on HANGBOARD tab|set-by-set in HANGBOARD);?\s*", "", notes or ""),
+                "optional": typ == "Optional",
+                "sets": parse_sets(block, rx),
+                "key": slug(ex),
+            })
+        weeks.append({"week": w, "title": title, "note": "", "days": days})
+    return weeks
+
+
+# ---------------------------------------------------------------- Erin
+
+def item(block, name, rx, notes="", optional=False, sets=None, key=None):
+    return {"block": block, "name": name, "rx": rx, "notes": notes,
+            "optional": optional, "sets": sets, "key": key or slug(name)}
+
+
+READING = item(
+    "Route reading", "Read & predict before each route",
+    "2–3 min from the ground: clips, rests, crux hand/foot sequence",
+    "After the route, rate how much of the read was right (0–10) in notes")
+
+ERIN = {
+    "max_hangs_15": {
+        1: ("6 × 5 s at +15 lb (trial), RPE 8", 6),
+        2: ("6 × 5 s near +15 lb; repeat clean work", 6),
+        3: ("6–7 × 5 s; +15 lb or +2.5 lb IF recovered", 7),
+        4: ("3 × 5 s; easier load / RPE 7", 3),
+    },
+    "max_hangs_20": {
+        1: ("4 × 7 s, RPE 7–8 (find trial load)", 4),
+        2: ("5 × 7 s at week 1 load", 5),
+        3: ("5 × 7 s; +2.5 lb IF recovered", 5),
+        4: ("2–3 × 7 s, RPE 7", 3),
+    },
+    "four_by_four": {
+        1: "3 sets", 2: "4 sets", 3: "4 sets, 1 grade harder", 4: "2 sets, easy",
+    },
+    "onsight": {
+        1: "3 routes near max onsight grade",
+        2: "4 routes near max onsight grade",
+        3: "4 routes; 1 at or above max onsight",
+        4: "2 routes, 1–2 grades easier",
+    },
+    "hard_routes": {
+        1: "3 hard routes, RPE 8; 8–10 min rest",
+        2: "4 hard routes, RPE 8; 8–10 min rest",
+        3: "2 pairs: 2 hard routes back to back (1–2 min between), 8–10 min between pairs",
+        4: "2 moderate routes",
+    },
+    "pullups": {
+        1: ("4 × 4 @ trial load, RPE 7–8 (start at bodyweight)", 4),
+        2: ("4 × 5 @ week 1 load if clean", 4),
+        3: ("4 × 4–5; +2.5–5 lb only if ready", 4),
+        4: ("2 × 4 light, RPE 6–7", 2),
+    },
+}
+
+
+def erin_from_tom(tom_weeks):
+    weeks = json.loads(json.dumps(tom_weeks))
+    for wk in weeks:
+        w = wk["week"]
+        wk["note"] = ("Same days/gyms as Tom. Emphasis: finger strength (Mon + Thu hangs), "
+                      "power endurance (Thu 4×4s, Sat routes, repeaters), route reading (Tue/Sat). "
+                      "If finger soreness ≥3/10, Tue becomes reading + 2 moderate routes.")
+        for d in wk["days"]:
+            items = d["items"]
+            if d["day"] == "Monday":
+                for i in items:
+                    if i["key"].startswith("max-hangs"):
+                        i["rx"], i["sets"] = ERIN["max_hangs_15"][w]
+            elif d["day"] == "Tuesday":
+                d["summary"] = "Route reading + onsight attempts (share the rope with Tom)"
+                out = []
+                for i in items:
+                    if i["block"] == "Ropes":
+                        out.append(dict(READING))
+                        out.append(item("Ropes", "Onsight / flash attempts", ERIN["onsight"][w],
+                                        "8–10 min rest; climb while Tom rests — swap belays"))
+                    else:
+                        out.append(i)
+                d["items"] = out
+            elif d["day"] == "Wednesday":
+                for i in items:
+                    if i["key"].startswith("weighted-pull-ups"):
+                        i["rx"], i["sets"] = ERIN["pullups"][w]
+            elif d["day"] == "Thursday":
+                d["summary"] = "Finger strength (open hand) + 4×4s"
+                warm = [i for i in items if i["block"] == "Warm-up"]
+                mobility = [i for i in items if i["block"].startswith("Mobility")]
+                rx, sets = ERIN["max_hangs_20"][w]
+                d["items"] = warm + [
+                    item("Fingerboard", "Max hangs — 20 mm, open 3", rx,
+                         "Different grip from Monday to spread pulley load; no failure", sets=sets),
+                    item("Climbing", "4×4s — boulders 3–4 grades below max", ERIN["four_by_four"][w],
+                         "Use Tom's warm-up/dynamic problems where grades overlap; stop on ≥2 falls in a set"),
+                    item("Climbing", "Dynamic moves with Tom", "A few deadpoints / coordination attempts",
+                         "Only if fresh after 4×4s", optional=True),
+                ] + mobility
+            elif d["day"] == "Saturday":
+                d["summary"] = "Route reading + hard routes + 10:5 repeaters"
+                out = []
+                for i in items:
+                    if i["block"] == "Ropes":
+                        out.append(dict(READING))
+                        out.append(item("Ropes", "Hard routes (route power endurance)", ERIN["hard_routes"][w],
+                                        "Alternate with Tom's easy routes — one climbs, the other belays"))
+                    elif i["block"] == "Technique":
+                        continue
+                    elif i["key"].startswith("repeaters-small"):
+                        i["notes"] = "Start ≈ −35 lb assistance; calibrate to RPE 6–7. " + i["notes"]
+                        out.append(i)
+                    elif i["key"].startswith("repeaters-medium"):
+                        i["notes"] = "Separate load; calibrate to RPE 6–7. " + i["notes"]
+                        out.append(i)
+                    else:
+                        out.append(i)
+                d["items"] = out
+    return weeks
+
+
+def to_md(name, weeks):
+    lines = [f"# {name} — 4-week plan", "",
+             "Generated by `plan/build_plans.py` from `resources/tom_4_week_checklist.xlsx`. "
+             "", ""]
+    for wk in weeks:
+        lines += [f"## Week {wk['week']} — {wk['title']}", ""]
+        if wk["note"]:
+            lines += [f"_{wk['note']}_", ""]
+        for d in wk["days"]:
+            lines += [f"### {d['day']} — {d['summary']}", ""]
+            for i in d["items"]:
+                opt = " *(optional)*" if i["optional"] else ""
+                note = f" — {i['notes']}" if i["notes"] else ""
+                lines.append(f"- **{i['name']}**{opt}: {i['rx']}{note}")
+            lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    tom = read_tom()
+    erin = erin_from_tom(tom)
+    for name, weeks in (("Tom", tom), ("Erin", erin)):
+        data = {"climber": name, "source": XLSX.name, "weeks": weeks}
+        (OUT / f"{name.lower()}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
+        (ROOT / "plan" / f"{name.lower()}_plan.md").write_text(to_md(name, weeks))
+    print("wrote", sorted(p.name for p in OUT.iterdir()))
+
+
+if __name__ == "__main__":
+    main()
