@@ -16,7 +16,7 @@ then *Share → Add to Home Screen* (iPhone) or *⋮ → Install app* (Android).
 - **Check-in** sliders: fingers, back, fatigue (0–10).
 - Works with no signal; syncs to the Google Sheet when back online.
   One-time sync setup: [`apps-script/SETUP.md`](apps-script/SETUP.md).
-- ⚙︎ settings: block start date (Monday of week 1), sync URL, passcode, CSV export.
+- ⚙︎ settings: block start date (first day of week 1; default Sat Dec 12, 2026), sync URL, passcode, CSV export.
 
 ## Layout
 | Path | What |

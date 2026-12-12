@@ -11,7 +11,7 @@
   user for the sheet link if you need to read it.
 
 ## "What's the plan for today?"
-1. Work out the week from the block start date (Monday of week 1; ask if unknown)
+1. Work out the week from the block start date (Sat Dec 12, 2026, so weeks run Sat–Fri; check the app's ⚙︎ if changed)
    and today's weekday.
 2. Give that day's session for both climbers from `plan/*_plan.md`: shared
    structure first, then per-climber loads/notes.
