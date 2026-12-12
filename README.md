@@ -43,15 +43,15 @@ and commit. Phones pick up the new plan next time the app opens with signal.
 
 ## Erin's version
 Same days and gyms as Tom so you can train together; different content where
-her goals differ (finger strength, power endurance, route reading; no easy
-rope volume):
+her goals differ (power endurance, route reading, a little half-crimp board
+work — she progresses most from climbing; open 3 is already strong):
 
 | Plan day | Tom | Erin |
 |---|---|---|
-| 1 | Max hangs + limit bouldering + core | Same, her loads (+15 lb start) |
+| 1 | Max hangs + limit bouldering + core | Same; 4–5 short half-crimp max hangs (+15 lb start) at the end of the warm-up |
 | 2 | Easy ropes | Route reading + onsight attempts — swap belays |
 | 3 | Weighted pulling + RDLs | Same session, her loads |
-| 4 | Dynamic bouldering | Open-hand max hangs (20 mm) + 4×4s; optional dynamic moves with Tom |
+| 4 | Dynamic bouldering | 4×4s; optional dynamic moves with Tom (no hangboard) |
 | 5 | Recovery mobility | Same |
-| 6 | Easy ropes + repeaters | Route reading + hard routes, then repeaters together |
+| 6 | Easy ropes + repeaters | Route reading + hard routes, then half-crimp repeaters only (1–3 sets) |
 | 7 | Rest | Rest |

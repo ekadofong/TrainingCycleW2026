@@ -79,17 +79,18 @@ READING = item(
     "After the route, rate how much of the read was right (0–10) in notes")
 
 ERIN = {
+    # Half crimp is her weak grip; open 3 is already strong, so no open-hand board work.
     "max_hangs_15": {
-        1: ("6 × 5 s at +15 lb (trial), RPE 8", 6),
-        2: ("6 × 5 s near +15 lb; repeat clean work", 6),
-        3: ("6–7 × 5 s; +15 lb or +2.5 lb IF recovered", 7),
+        1: ("4 × 5 s at +15 lb (trial), RPE 8", 4),
+        2: ("4 × 5 s near +15 lb; repeat clean work", 4),
+        3: ("5 × 5 s; +15 lb or +2.5 lb IF recovered", 5),
         4: ("3 × 5 s; easier load / RPE 7", 3),
     },
-    "max_hangs_20": {
-        1: ("4 × 7 s, RPE 7–8 (find trial load)", 4),
-        2: ("5 × 7 s at week 1 load", 5),
-        3: ("5 × 7 s; +2.5 lb IF recovered", 5),
-        4: ("2–3 × 7 s, RPE 7", 3),
+    "repeaters_half_crimp": {
+        1: ("2 × 6 reps at 10 s ON / 5 s OFF", 2),
+        2: ("3 × 6 reps at 10 s ON / 5 s OFF", 3),
+        3: ("3 × 6 reps at 10 s ON / 5 s OFF", 3),
+        4: ("1 × 6 reps, easier effort", 1),
     },
     "four_by_four": {
         1: "3 sets", 2: "4 sets", 3: "4 sets, 1 grade harder", 4: "2 sets, easy",
@@ -119,8 +120,9 @@ def erin_from_tom(tom_weeks):
     weeks = json.loads(json.dumps(tom_weeks))
     for wk in weeks:
         w = wk["week"]
-        wk["note"] = ("Same days/gyms as Tom. Emphasis: finger strength (Mon + Thu hangs), "
-                      "power endurance (Thu 4×4s, Sat routes, repeaters), route reading (Tue/Sat). "
+        wk["note"] = ("Same days/gyms as Tom. Emphasis: climbing first; short half-crimp board work "
+                      "(Day 1 max hangs at the end of the warm-up, Day 6 repeaters after routes). "
+                      "Power endurance: Day 4 4×4s, Day 6 routes. Route reading: Days 2 and 6. "
                       "If finger soreness ≥3/10, Tue becomes reading + 2 moderate routes.")
         for d in wk["days"]:
             items = d["items"]
@@ -128,6 +130,8 @@ def erin_from_tom(tom_weeks):
                 for i in items:
                     if i["key"].startswith("max-hangs"):
                         i["rx"], i["sets"] = ERIN["max_hangs_15"][w]
+                        i["notes"] = ("Last part of the warm-up, straight into limit bouldering. "
+                                      "~10 min total; no failure")
             elif d["day"] == "Tuesday":
                 d["summary"] = "Route reading + onsight attempts (share the rope with Tom)"
                 out = []
@@ -144,13 +148,10 @@ def erin_from_tom(tom_weeks):
                     if i["key"].startswith("weighted-pull-ups"):
                         i["rx"], i["sets"] = ERIN["pullups"][w]
             elif d["day"] == "Thursday":
-                d["summary"] = "Finger strength (open hand) + 4×4s"
+                d["summary"] = "4×4s (power endurance)"
                 warm = [i for i in items if i["block"] == "Warm-up"]
                 mobility = [i for i in items if i["block"].startswith("Mobility")]
-                rx, sets = ERIN["max_hangs_20"][w]
                 d["items"] = warm + [
-                    item("Fingerboard", "Max hangs — 20 mm, open 3", rx,
-                         "Different grip from Monday to spread pulley load; no failure", sets=sets),
                     item("Climbing", "4×4s — boulders 3–4 grades below max", ERIN["four_by_four"][w],
                          "Use Tom's warm-up/dynamic problems where grades overlap; stop on ≥2 falls in a set"),
                     item("Climbing", "Dynamic moves with Tom", "A few deadpoints / coordination attempts",
@@ -167,11 +168,12 @@ def erin_from_tom(tom_weeks):
                     elif i["block"] == "Technique":
                         continue
                     elif i["key"].startswith("repeaters-small"):
-                        i["notes"] = "Start ≈ −35 lb assistance; calibrate to RPE 6–7. " + i["notes"]
+                        i["rx"], i["sets"] = ERIN["repeaters_half_crimp"][w]
+                        i["notes"] = ("After the routes, never before limit bouldering. Start ≈ −35 lb "
+                                      "assistance; calibrate to RPE 6–7; 4–5 min between sets; no failure")
                         out.append(i)
                     elif i["key"].startswith("repeaters-medium"):
-                        i["notes"] = "Separate load; calibrate to RPE 6–7. " + i["notes"]
-                        out.append(i)
+                        continue  # open 3 is already strong
                     else:
                         out.append(i)
                 d["items"] = out

@@ -3,8 +3,9 @@
 ## Source of truth
 - Plan: `resources/tom_4_week_checklist.xlsx` (Tom), including its mobility.
   Erin's plan is derived from it by `plan/build_plans.py` (same days/gyms as Tom,
-  her loads, emphasis on finger strength, power endurance, route reading; no easy
-  rope volume). Readable versions: `plan/tom_plan.md`, `plan/erin_plan.md`.
+  her loads; climbing first, power endurance, route reading; hangboard only
+  half crimp — Day 1 max hangs in the warm-up, Day 6 repeaters after routes;
+  no open-hand board work, no easy rope volume). Readable versions: `plan/tom_plan.md`, `plan/erin_plan.md`.
 - After any plan change: run `python3 plan/build_plans.py` and commit the
   regenerated `docs/plans/*.json` and `plan/*_plan.md`.
 - Logs: the Google Sheet the app syncs to (tabs **Log** and **Checkins**). Ask the
