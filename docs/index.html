@@ -39,7 +39,9 @@
   .summary h2 { margin:0 0 4px; font-size:18px; }
   .summary p { margin:0; color:var(--mute); font-size:14px; }
   .check3 label { display:flex; align-items:center; gap:10px; font-size:14px; margin:6px 0; }
-  .check3 span.n { width:60px; } .check3 b { width:24px; text-align:right; }
+  .check3 span.n { width:78px; line-height:1.15; } .check3 b { width:22px; text-align:right; }
+  .check3 small { width:56px; font-size:11px; color:var(--mute); }
+  .check3 .ok { color:var(--acc); } .check3 .mid { color:var(--warn); } .check3 .bad { color:#dc2626; }
   .check3 input { flex:1; accent-color:var(--acc); }
   .block h3 { margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); }
   .block .bh { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
@@ -218,16 +220,22 @@ function render() {
 
 function checkinCard() {
   const ci = rec().checkin;
+  // Higher = worse. 3+ on fingers or back is the plan's cue to ease off.
+  const tone = v => v == null ? "" : v <= 2 ? "ok" : v <= 5 ? "mid" : "bad";
+  const word = v => v == null ? "" : v <= 2 ? "fine" : v <= 5 ? "ease off" : "back off";
   const row = (k, label) => {
-    const val = el("b", {}, ci[k] ?? "–");
+    const val = el("b", { class: tone(ci[k]) }, ci[k] ?? "–");
+    const hint = el("small", { class: tone(ci[k]) }, word(ci[k]));
     const inp = el("input", { type: "range", min: 0, max: 10, step: 1, value: ci[k] ?? 0,
-      oninput: e => { ci[k] = +e.target.value; val.textContent = ci[k]; },
+      oninput: e => { ci[k] = +e.target.value; val.textContent = ci[k];
+        val.className = hint.className = tone(ci[k]); hint.textContent = word(ci[k]); },
       onchange: () => save() });
-    return el("label", {}, el("span", { class: "n" }, label), inp, val);
+    return el("label", {}, el("span", { class: "n" }, label), inp, val, hint);
   };
   return el("div", { class: "card check3" },
-    el("div", { class: "lbl" }, "CHECK-IN (0–10)"),
-    row("fingers", "Fingers"), row("back", "Back"), row("fatigue", "Fatigue"));
+    el("div", { class: "lbl" }, "CHECK-IN · 0 = none, 10 = worst (lower is better)"),
+    row("fingers", "Finger soreness"), row("back", "Back pain"), row("fatigue", "Fatigue"),
+    el("div", { class: "nt" }, "3+ fingers or back: fewer sets / lighter loads today. 3+ fingers two mornings in a row: consider a deload."));
 }
 
 function blockCard(g) {
