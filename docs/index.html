@@ -74,6 +74,26 @@
   .muted { color:var(--mute); font-size:14px; }
   .fab { position:fixed; right:14px; bottom:calc(env(safe-area-inset-bottom) + 14px); width:48px; height:48px;
          border-radius:50%; border:none; background:var(--card); box-shadow:0 2px 8px rgba(0,0,0,.25); font-size:22px; color:var(--ink); }
+  .land h2 { font-size:18px; margin:4px 0 2px; }
+  .land .hint { color:var(--mute); font-size:13px; margin-bottom:8px; }
+  .wo { display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; color:var(--ink);
+        background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:7px 0; }
+  .wo .rd { flex:none; width:20px; height:20px; border-radius:50%; border:2px solid var(--mute); }
+  .wo.sel { border:2px solid var(--acc); padding:9px 11px; }
+  .wo.sel .rd { border-color:var(--acc); background:var(--acc); box-shadow:inset 0 0 0 3px var(--card); }
+  .wo .dt { flex:none; width:58px; font-size:12px; color:var(--mute); }
+  .wo .tt { font-weight:600; } .wo .tt small { display:block; font-weight:400; font-size:12px; color:var(--mute); }
+  .wo.past { opacity:.45; }
+  .wo .tag { margin-left:auto; flex:none; font-size:11px; color:var(--mute); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
+  .startbar { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(env(safe-area-inset-bottom) + 12px);
+              background:linear-gradient(transparent, var(--bg) 30%); }
+  .startbar button { width:100%; max-width:612px; display:block; margin:auto; padding:15px; border:none; border-radius:12px;
+                     background:var(--acc); color:#fff; font-size:17px; font-weight:700; }
+  .startbar button:disabled { opacity:.4; }
+  body.landing .fab { bottom:calc(env(safe-area-inset-bottom) + 84px); }
+  body.landing { padding-bottom:calc(env(safe-area-inset-bottom) + 110px); }
+  .changewo { background:none; border:none; color:var(--acc); font-size:14px; padding:0 0 8px; }
+  .swapped { font-size:12px; color:var(--warn); margin-top:4px; }
   dialog { border:none; border-radius:14px; background:var(--card); color:var(--ink); width:min(92vw,420px); }
   dialog label { display:block; font-size:13px; color:var(--mute); margin-top:10px; }
   dialog input { width:100%; padding:8px; font-size:16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
@@ -136,6 +156,39 @@ function addDays(s, n) { const d = parseDate(s); d.setDate(d.getDate() + n); ret
 function dayIndex(s) { const n = Math.round((parseDate(s) - parseDate(settings.start)) / 864e5); return ((n % 7) + 7) % 7; }
 function weekOf(s) { return Math.floor(Math.round((parseDate(s) - parseDate(settings.start)) / 864e5) / 7) + 1; }
 function recKey(c = settings.climber, d = viewDate) { return `${c}|${d}`; }
+// A "slot" is one plan workout: {week, day} with day 1–7 (Day 1 = the sheet's Monday workout).
+function scheduledSlot(date) { return { week: weekOf(date), day: dayIndex(date) + 1 }; }
+function slotOf(c, date) { const r = logs[`${c}|${date}`]; return (r && r.workout) || scheduledSlot(date); }
+function planDay(c, slot) {
+  const wk = plans[c] && plans[c].weeks.find(x => x.week === slot.week);
+  return { wk, day: wk ? wk.days[slot.day - 1] : null };
+}
+// Any non-warm-up exercise (or set) ticked counts as having done the workout.
+function didWorkout(c, date) {
+  const r = logs[`${c}|${date}`];
+  if (!r) return false;
+  const { day } = planDay(c, slotOf(c, date));
+  if (!day) return false;
+  return day.items.some(i => i.block !== "Warm-up" && r.items[i.key] &&
+    (r.items[i.key].done || (r.items[i.key].sets || []).some(s => s && s.done)));
+}
+// Date (within today and the 6 days before) this climber last did plan Day n, or null.
+function doneRecently(c, n, today) {
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(today, -i);
+    if (slotOf(c, d).day === n && didWorkout(c, d)) return d;
+  }
+  return null;
+}
+let forceLanding = false;
+function needsLanding() {
+  if (viewDate !== todayStr()) return false;
+  if (forceLanding) return true;
+  const r = logs[recKey()];
+  if (!r) return true;
+  if (r.workout) return false;
+  return !Object.values(r.items).some(it => it.done || (it.sets || []).some(s => s && s.done)); // ticked before this update
+}
 function rec(c, d) {
   const k = recKey(c, d);
   return logs[k] || (logs[k] = { items: {}, checkin: {} });
@@ -157,11 +210,9 @@ async function loadPlans() {
   }
 }
 function dayPlan() {
-  const p = plans[settings.climber];
-  const w = weekOf(viewDate);
-  const wk = p && p.weeks.find(x => x.week === w);
-  if (!wk) return { w, wk: null, day: null };
-  return { w, wk, day: wk.days.find(d => d.day === DAYS[dayIndex(viewDate)]) };
+  const slot = slotOf(settings.climber, viewDate);
+  const { wk, day } = planDay(settings.climber, slot);
+  return { w: slot.week, n: slot.day, wk, day, slot };
 }
 
 // Last logged load for an exercise (any earlier date), per set number.
@@ -190,22 +241,33 @@ function el(tag, attrs = {}, ...kids) {
 function render() {
   const who = document.getElementById("who");
   who.replaceChildren(...CLIMBERS.map(c => el("button", {
-    class: c === settings.climber ? "on" : "", onclick: () => { settings.climber = c; LS.set("ct.settings", settings); render(); }
+    class: c === settings.climber ? "on" : "", onclick: () => { settings.climber = c; forceLanding = false; LS.set("ct.settings", settings); render(); }
   }, c)));
-  const { w, wk, day } = dayPlan();
+  const landing = needsLanding();
+  document.body.classList.toggle("landing", landing);
   const d = parseDate(viewDate);
+  const sched = scheduledSlot(viewDate);
   document.getElementById("dlabel").textContent =
     (viewDate === todayStr() ? "Today · " : "") + d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
-  document.getElementById("wlabel").textContent = wk ? `Week ${w} · Day ${dayIndex(viewDate) + 1} · ${wk.title}` : `Outside the 4-week block (week ${w})`;
+  const schedWk = planDay(settings.climber, sched).wk;
+  document.getElementById("wlabel").textContent = schedWk ? `Week ${sched.week} · Day ${sched.day} · ${schedWk.title}` : `Outside the 4-week block (week ${sched.week})`;
   renderSync();
 
   const main = document.getElementById("main");
   main.replaceChildren();
+  document.querySelector(".startbar")?.remove();
+  if (landing) return renderLanding(main);
+  const { w, n, wk, day } = dayPlan();
+  if (viewDate === todayStr()) main.append(el("button", { class: "changewo",
+    onclick: () => { forceLanding = true; render(); } }, "‹ Change workout"));
   if (!day) {
     main.append(el("div", { class: "card muted" }, "No plan for this date. Check the block start date in ⚙︎ settings."));
     return;
   }
-  main.append(el("div", { class: "card summary" }, el("h2", {}, day.summary), wk.note ? el("p", {}, wk.note) : null));
+  const swapped = w !== sched.week || n !== sched.day;
+  main.append(el("div", { class: "card summary" }, el("h2", {}, day.summary),
+    swapped ? el("div", { class: "swapped" }, `Swapped in: Week ${w} · Day ${n} workout`) : null,
+    wk.note ? el("p", {}, wk.note) : null));
   main.append(checkinCard());
 
   // group items by block, keeping order
@@ -216,6 +278,56 @@ function render() {
     g.items.push(it);
   }
   for (const g of groups) main.append(blockCard(g));
+}
+
+function renderLanding(main) {
+  const c = settings.climber, today = viewDate;
+  const current = logs[recKey()] && logs[recKey()].workout;
+  const rows = [];
+  for (let i = 0; i < 7; i++) {
+    const date = addDays(today, i), slot = scheduledSlot(date), { day } = planDay(c, slot);
+    if (!day) continue;
+    rows.push({ date, slot, day, done: doneRecently(c, slot.day, today) });
+  }
+  let sel = null;
+  if (current) sel = rows.findIndex(r => r.slot.week === current.week && r.slot.day === current.day);
+  else if (rows.length && rows[0].date === today && !rows[0].done) sel = 0;
+  if (sel === -1) sel = null;
+
+  const fmt = s => parseDate(s).toLocaleDateString(undefined, { weekday: "short", day: "numeric" });
+  const list = el("div", { class: "card land" },
+    el("h2", {}, "Choose today's workout"),
+    el("div", { class: "hint" }, "Next 7 days · greyed = done in the last 7 days"));
+  const btn = el("button", { onclick: () => start() }, "Start workout →");
+  const draw = () => {
+    list.querySelectorAll(".wo").forEach((b, i) => b.classList.toggle("sel", i === sel));
+    btn.disabled = sel == null;
+  };
+  rows.forEach((r, i) => list.append(el("button", {
+    class: "wo" + (r.done ? " past" : ""), onclick: () => { sel = i; draw(); } },
+    el("span", { class: "rd" }),
+    el("span", { class: "dt" }, i === 0 ? ["Today", el("br"), fmt(r.date)] : fmt(r.date)),
+    el("span", { class: "tt" }, r.day.summary,
+      el("small", {}, `Day ${r.slot.day}` + (r.slot.week !== scheduledSlot(today).week ? ` · Week ${r.slot.week}` : ""))),
+    r.done ? el("span", { class: "tag" }, `✓ done ${fmt(r.done)}`) : null)));
+  if (!rows.length) list.append(el("div", { class: "muted" }, "No workouts left in this block."));
+  main.append(list);
+  document.body.append(el("div", { class: "startbar" }, btn));
+  draw();
+
+  function start() {
+    if (sel == null) return;
+    const slot = rows[sel].slot;
+    const r = rec();
+    const prev = r.workout || scheduledSlot(today);
+    const changing = prev.week !== slot.week || prev.day !== slot.day;
+    const ticked = Object.values(r.items).some(it => it.done || it.note || (it.sets || []).some(s => s && (s.done || s.load !== "")));
+    if (changing && ticked && !confirm("Switch workout? What you've logged today for the other workout will be cleared.")) return;
+    if (changing) r.items = {};
+    r.workout = { week: slot.week, day: slot.day };
+    forceLanding = false;
+    save(); render(); window.scrollTo(0, 0);
+  }
 }
 
 function checkinCard() {
@@ -319,9 +431,8 @@ function renderSync() {
 function rowsFor(k) {
   const [climber, date] = k.split("|");
   const p = plans[climber];
-  const w = weekOf(date);
-  const wk = p.weeks.find(x => x.week === w);
-  const day = wk && wk.days.find(d => d.day === DAYS[dayIndex(date)]);
+  const slot = slotOf(climber, date), w = slot.week;
+  const { day } = planDay(climber, slot);
   const byKey = Object.fromEntries((day ? day.items : []).map(i => [i.key, i]));
   const r = logs[k];
   const rows = [];
@@ -343,7 +454,7 @@ function rowsFor(k) {
         load: "", rpe: "", note: it.note || "", item_done: !!it.done });
     }
   }
-  return { climber, date, week: w, day: `Day ${dayIndex(date) + 1}`, rows, checkin: r.checkin || {} };
+  return { climber, date, week: w, day: `Day ${slot.day}`, rows, checkin: r.checkin || {} };
 }
 
 async function flush() {
@@ -372,6 +483,8 @@ async function pull() {
         const k = `${c}|${r.date}`;
         if (dirty.has(k)) continue;
         const R = fresh[k] || (fresh[k] = { items: {}, checkin: {} });
+        const m = /^Day (\d)$/.exec(r.day || "");
+        if (m && +r.week) R.workout = { week: +r.week, day: +m[1] };
         const it = R.items[r.item_key] || (R.items[r.item_key] = { done: false, note: "", sets: [] });
         it.done = it.done || r.item_done === true || r.item_done === "TRUE";
         if (r.note) it.note = r.note;
@@ -382,6 +495,8 @@ async function pull() {
         const k = `${c}|${ci.date}`;
         if (dirty.has(k)) continue;
         const R = fresh[k] || (fresh[k] = { items: {}, checkin: {} });
+        const m = /^Day (\d)$/.exec(ci.day || "");
+        if (m && +ci.week && !R.workout) R.workout = { week: +ci.week, day: +m[1] };
         for (const f of ["fingers", "back", "fatigue"]) if (ci[f] !== "" && ci[f] != null) R.checkin[f] = +ci[f];
       }
       Object.assign(logs, fresh);
@@ -403,9 +518,9 @@ function exportCSV() {
 }
 
 // ---------------------------------------------------------------- wiring
-document.getElementById("prev").onclick = () => { viewDate = addDays(viewDate, -1); render(); };
-document.getElementById("next").onclick = () => { viewDate = addDays(viewDate, 1); render(); };
-document.getElementById("dlabel").onclick = () => { viewDate = todayStr(); render(); };
+document.getElementById("prev").onclick = () => { forceLanding = false; viewDate = addDays(viewDate, -1); render(); };
+document.getElementById("next").onclick = () => { forceLanding = false; viewDate = addDays(viewDate, 1); render(); };
+document.getElementById("dlabel").onclick = () => { forceLanding = false; viewDate = todayStr(); render(); };
 const dlg = document.getElementById("settings");
 document.getElementById("gear").onclick = () => {
   document.getElementById("s-start").value = settings.start;
@@ -424,7 +539,12 @@ document.getElementById("s-save").onclick = () => {
 document.getElementById("s-export").onclick = exportCSV;
 document.getElementById("s-pull").onclick = () => { dlg.close(); pull(); };
 window.addEventListener("online", flush);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { viewDate = viewDate; flush(); } });
+let openedOn = todayStr();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (todayStr() !== openedOn) { openedOn = viewDate = todayStr(); forceLanding = false; render(); } // app left open overnight
+  flush();
+});
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 loadPlans().then(() => { render(); pull().then(flush); });

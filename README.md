@@ -10,6 +10,11 @@ then *Share → Add to Home Screen* (iPhone) or *⋮ → Install app* (Android).
 - Pick **Tom** or **Erin**; the app opens on today's session. Days run as a
   fixed sequence (Day 1–7, Day 1 = the sheet's Monday workout) from the start
   date; a missed day is skipped, not pushed back.
+- **First open each day:** a list of the next 7 days' workouts. Today's is
+  pre-selected; anything you've done in the last 7 days is greyed (still
+  selectable). Pick one and tap **Start workout**. Choosing a different workout
+  is a one-off swap; the rest of the calendar doesn't move. **‹ Change workout**
+  at the top of the workout page brings the list back.
 - Tap the circle to check off an exercise, or **✓ All** for a whole block.
 - Loaded exercises (hangs, pull-ups, lifts) get one row per set: **− / +**
   change the load by 2.5 lb (negative = assistance), pick RPE, tick the set.
