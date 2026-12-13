@@ -99,6 +99,9 @@
   dialog input { width:100%; padding:8px; font-size:16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
   dialog .btns { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
   dialog .btns button { flex:1; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:15px; }
+  .testres { font-size:13px; margin:8px 0 0; white-space:pre-line; }
+  .testres.ok { color:var(--acc); } .testres.bad { color:var(--warn); }
+  .sync.bad { font-weight:600; }
   dialog .btns button.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
 </style>
 </head>
@@ -124,6 +127,8 @@
     <button id="s-export">Export CSV</button>
     <button id="s-pull">Pull from sheet</button>
   </div>
+  <div class="btns"><button id="s-test">Test sync</button></div>
+  <p id="s-result" class="testres"></p>
   <div class="btns">
     <button id="s-cancel">Cancel</button>
     <button id="s-save" class="pri">Save</button>
@@ -145,6 +150,7 @@ let dirty = new Set(LS.get("ct.dirty", []));
 const plans = {};
 let viewDate = todayStr();
 let syncState = "";
+let syncError = "";
 
 function todayStr(d = new Date()) {
   const z = n => String(n).padStart(2, "0");
@@ -421,10 +427,40 @@ function itemView(it) {
 // ---------------------------------------------------------------- sync
 let syncTimer = null;
 function scheduleSync() { clearTimeout(syncTimer); syncTimer = setTimeout(flush, 1500); renderSync(); }
+// Turn whatever went wrong into a plain explanation of what to fix.
+function urlProblem(u) {
+  if (!u) return "No sync link set.";
+  if (/\/dev\/?$/.test(u)) return "This link ends in /dev, which only works for the script's owner. Use the Web app URL ending in /exec.";
+  if (/\/home\/projects|\/edit/.test(u)) return "This is the script editor's link, not the Web app URL. Copy it from Deploy → Manage deployments → Web app URL.";
+  if (!/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec\/?$/.test(u))
+    return "This doesn't look like a Web app URL. It should look like https://script.google.com/macros/s/…/exec";
+  return "";
+}
+async function callSync(url, init) {
+  let res;
+  try { res = await fetch(url, init); }
+  catch (e) {
+    if (!navigator.onLine) throw new Error("No signal — will sync when back online.");
+    throw new Error("Can't reach the sync link. Usually the link is out of date (a new deployment makes a new link — copy the current one from Deploy → Manage deployments), or access isn't set to \"Anyone\".");
+  }
+  if (res.status === 404) throw new Error("Sync link not found (404). The link is wrong or that deployment was removed — copy the current Web app URL from Deploy → Manage deployments.");
+  if (!res.ok) throw new Error(`Sync link returned error ${res.status}.`);
+  const text = await res.text();
+  let j;
+  try { j = JSON.parse(text); }
+  catch { throw new Error("Got a Google page instead of data — usually the deployment's \"Who has access\" isn't \"Anyone\" (Deploy → Manage deployments → ✏️)."); }
+  if (!j.ok) {
+    const m = String(j.error || "");
+    if (/wrong passcode/.test(m)) throw new Error("Wrong passcode — check capitals and trailing spaces in ⚙︎.");
+    if (/PASSCODE/.test(m)) throw new Error("PASSCODE isn't set in the script (Apps Script → Project Settings → Script properties).");
+    throw new Error("Sheet script error: " + m);
+  }
+  return j;
+}
 function renderSync() {
   const s = document.getElementById("sync");
   if (!settings.url) { s.textContent = "Saved on this phone · sync not set up (⚙︎)"; s.className = "sync"; return; }
-  if (syncState === "error") { s.textContent = `Saved on phone · ${dirty.size} day(s) waiting to sync`; s.className = "sync bad"; return; }
+  if (syncState === "error") { s.textContent = `⚠ Not synced (${dirty.size} day(s) saved on this phone): ${syncError}`; s.className = "sync bad"; return; }
   s.textContent = dirty.size ? `Syncing ${dirty.size} day(s)…` : "Synced ✓"; s.className = "sync";
 }
 
@@ -458,26 +494,26 @@ function rowsFor(k) {
 }
 
 async function flush() {
-  if (!settings.url || !dirty.size || !navigator.onLine) { renderSync(); return; }
+  if (!settings.url || !dirty.size) { renderSync(); return; }
+  const bad = urlProblem(settings.url);
+  if (bad) { syncState = "error"; syncError = bad; renderSync(); return; }
   for (const k of [...dirty]) {
     try {
       const body = JSON.stringify({ pass: settings.pass, action: "saveDay", ...rowsFor(k) });
-      const res = await fetch(settings.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
-      const j = await res.json();
-      if (!j.ok) throw new Error(j.error || "sync failed");
-      dirty.delete(k); LS.set("ct.dirty", [...dirty]); syncState = "";
-    } catch (e) { console.warn(e); syncState = "error"; break; }
+      await callSync(settings.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      dirty.delete(k); LS.set("ct.dirty", [...dirty]); syncState = ""; syncError = "";
+    } catch (e) { console.warn(e); syncState = "error"; syncError = e.message; break; }
   }
   renderSync();
 }
 
 async function pull() {
   if (!settings.url) return;
+  const bad = urlProblem(settings.url);
+  if (bad) { syncState = "error"; syncError = bad; render(); return; }
   try {
     for (const c of CLIMBERS) {
-      const res = await fetch(`${settings.url}?action=all&climber=${encodeURIComponent(c)}&pass=${encodeURIComponent(settings.pass)}`);
-      const j = await res.json();
-      if (!j.ok) throw new Error(j.error);
+      const j = await callSync(`${settings.url}?action=all&climber=${encodeURIComponent(c)}&pass=${encodeURIComponent(settings.pass)}`);
       const fresh = {};
       for (const r of j.rows) {
         const k = `${c}|${r.date}`;
@@ -501,8 +537,8 @@ async function pull() {
       }
       Object.assign(logs, fresh);
     }
-    LS.set("ct.logs", logs); syncState = "";
-  } catch (e) { console.warn(e); syncState = "error"; }
+    LS.set("ct.logs", logs); syncState = ""; syncError = "";
+  } catch (e) { console.warn(e); syncState = "error"; syncError = e.message; }
   render();
 }
 
@@ -526,6 +562,7 @@ document.getElementById("gear").onclick = () => {
   document.getElementById("s-start").value = settings.start;
   document.getElementById("s-url").value = settings.url;
   document.getElementById("s-pass").value = settings.pass;
+  document.getElementById("s-result").textContent = "";
   dlg.showModal();
 };
 document.getElementById("s-cancel").onclick = () => dlg.close();
@@ -537,8 +574,21 @@ document.getElementById("s-save").onclick = () => {
   LS.set("ct.settings", settings); dlg.close(); render(); pull().then(flush);
 };
 document.getElementById("s-export").onclick = exportCSV;
+document.getElementById("s-test").onclick = async () => {
+  const out = document.getElementById("s-result");
+  const url = document.getElementById("s-url").value.trim(), pass = document.getElementById("s-pass").value;
+  out.className = "testres"; out.textContent = "Testing…";
+  const bad = urlProblem(url);
+  if (bad) { out.className = "testres bad"; out.textContent = "✗ " + bad; return; }
+  try {
+    const j = await callSync(`${url}?action=all&climber=${encodeURIComponent(settings.climber)}&pass=${encodeURIComponent(pass)}`);
+    out.className = "testres ok";
+    out.textContent = `✓ Connected. The sheet has ${j.rows.length} logged row(s) for ${settings.climber}. Tap Save.`;
+  } catch (e) { out.className = "testres bad"; out.textContent = "✗ " + e.message; }
+};
 document.getElementById("s-pull").onclick = () => { dlg.close(); pull(); };
 window.addEventListener("online", flush);
+document.getElementById("sync").onclick = () => { if (syncState === "error") document.getElementById("gear").click(); };
 let openedOn = todayStr();
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;

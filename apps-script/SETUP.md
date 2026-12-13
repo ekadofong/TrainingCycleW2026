@@ -25,3 +25,18 @@ per set for loaded exercises) and **Checkins** (fingers / back / fatigue).
 
 **If you edit `Code.gs` later:** *Deploy → Manage deployments → ✏️ → Version:
 New version → Deploy*. The URL stays the same.
+
+## Troubleshooting
+In the app, ⚙︎ → **Test sync** checks the link and passcode and says what's
+wrong. Common causes:
+
+- **404 / "not found"**: the phone has an old link. *New deployment* creates a
+  new URL; copy the current one from *Deploy → Manage deployments* and paste it
+  on both phones. To change the script without changing the link, edit the
+  existing deployment (✏️ → Version: New version) instead.
+- **"Got a Google page instead of data"**: *Who has access* must be **Anyone**,
+  not "Anyone with a Google account".
+- **Link ends in `/dev`** or contains `/home/projects`: that's not the Web app URL.
+- **Testing the link in a browser** while signed in to several Google accounts
+  can show a 404 even when it works; use a private/incognito tab.
+- **Work/school Google accounts** may not allow "Anyone" access; use a personal one.
