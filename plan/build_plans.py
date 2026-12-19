@@ -180,6 +180,109 @@ def erin_from_tom(tom_weeks):
     return weeks
 
 
+# ------------------------------------------------ Week 2 custom schedule
+# Agreed Dec 19: home repeaters/core/mobility today (gym is 20 min away), heavy lift Sun,
+# power endurance Mon, rest Tue, limit Wed, lighter lift Thu, Christmas rest Fri.
+# Built from each climber's own sheet Week 2 days; doses stay the sheet's unless noted.
+
+def _pick(day, pred):
+    return [json.loads(json.dumps(i)) for i in day["items"] if pred(i)]
+
+
+def _strength(src, who, one_arm):
+    drop = ("hammer-curls", "bird-dogs") + (() if one_arm else ("assisted-deep-one-arm",))
+    out = _pick(src, lambda i: not i["key"].startswith(drop))
+    for i in out:
+        k = i["key"]
+        if k.startswith("face-pulls"):
+            i["notes"] = "Do these in the pull-up rests" + ("; lighter than last week (20 lb was RPE 10)" if who == "Erin" else "")
+        elif k.startswith("assisted-deep-one-arm"):
+            i["notes"] = ("More assistance than last week (it was RPE 9.5–10): aim for RPE 8. " if who == "Tom" else "") + (i["notes"] or "")
+        elif k.startswith("chest-supported-rows") and who == "Erin":
+            i["name"] = "Single-arm dumbbell rows"
+            i["key"] = "single-arm-dumbbell-rows"
+            i["notes"] = "Instead of chest-supported rows (that bench was too short). Last week 30 lb"
+        elif k.startswith("resisted-high-knee") and who == "Erin":
+            i["notes"] = "Lighter band than last week, so you can hold each rep 2 s at the top"
+    return out
+
+
+def custom_week2(weeks, who):
+    wk = weeks[1]
+    src = wk["days"]
+    mon, wed, thu, fri, sat, sun = src[0], src[2], src[3], src[4], src[5], src[6]
+    is_ = lambda *ks: (lambda i: i["key"].startswith(ks))
+
+    # Day 1, Sat 19 — home
+    reps = _pick(sat, is_("repeaters"))
+    for i in reps:
+        i["rx"], i["sets"] = "2 × 6 reps at 10 s ON / 5 s OFF", 2
+        i["notes"] = ("Home board. Skip if finger soreness ≥3/10. " +
+                      (("≈ +25 lb of kettlebells on a harness or loading belt" if "half" in i["key"] else
+                        "Set its own load, separate from the half crimp: kettlebells on a belt")
+                       + "; adjust so the last rep is RPE 6–7"
+                       if who == "Tom" else
+                       "≈ 35 lb off: feet on a chair with a bathroom scale under them reading ~35 lb, "
+                       "or a pulley with a 30–35 lb kettlebell. Last rep RPE 6–7"))
+    core = _pick(mon, lambda i: i["block"] == "Core")
+    for i in core:
+        if i["key"].startswith("elevated-l-sit"):
+            i["notes"] = "Hands on two chairs or stacked books. Do in the repeater rests"
+    mob = (_pick(fri, is_("supported-90-90-switches")) + _pick(mon, is_("supported-cossack-squats")) +
+           _pick(fri, is_("supported-high-step-holds", "hip-flexor-stretch")))
+    for i in mob:
+        i["block"] = "Mobility · 10–15 min"
+    home = {"day": "Home", "id": "w2-home", "summary": "Home: 10:5 repeaters + core + mobility", "items": [
+        item("Warm-up", "Arm circles, band pull-aparts, scap pulls", "5 min"),
+        item("Warm-up", "Build-up hangs", "3–4 easy hangs, building to the working load"),
+    ] + reps + core + mob}
+
+    lift_a = {"day": "Lift A", "id": "w2-lift-a", "summary": "Lift A — heavy (incl. one-arm work)",
+              "items": _strength(wed, who, one_arm=True)}
+    lift_b = {"day": "Lift B", "id": "w2-lift-b", "summary": "Lift B — lighter (no one-arm work)",
+              "items": _strength(wed, who, one_arm=False)}
+    for i in lift_b["items"]:
+        if i["key"].startswith("weighted-pull-ups"):
+            i["rx"], i["sets"] = re.sub(r"^\s*\d+\s*×", "3 ×", i["rx"]), 3
+            i["notes"] = "One set fewer: the day after limit bouldering. " + (i["notes"] or "")
+
+    warm = _pick(thu, lambda i: i["block"] == "Warm-up")
+    if who == "Tom":
+        ropes = [item("Ropes", "Option A — hard routes", "4 routes at 5.12c–13a, hard but sendable",
+                      "15–20 min rest between routes. Ropes if you can get on them", optional=True)]
+    else:
+        ropes = [dict(READING), item("Ropes", "Option A — onsight / hard routes", "4 routes near max onsight",
+                                     "8–10 min rest; swap belays with Tom", optional=True)]
+    pe = {"day": "Power endurance", "id": "w2-pe", "summary": "Power endurance — ropes or 4×4s",
+          "items": warm + ropes + [
+              item("Climbing", "Option B — 4×4s on the board",
+                   "4 sets × 4 problems (V5–V6); 4 min between sets",
+                   "Stop a set at ≥2 falls rather than grinding — Wed is limit day", optional=True),
+          ] + _pick(sat, lambda i: i["block"].startswith("Mobility"))}
+
+    limit = json.loads(json.dumps(mon))
+    limit.update(id="w2-limit", summary="Fingers / limit bouldering")
+    for i in limit["items"]:
+        if i["key"].startswith("max-hangs"):
+            if who == "Tom":
+                i["rx"], i["sets"] = "4 × 5 s", 4
+                i["notes"] = "End of the warm-up. No added load if finger soreness is still ≥3/10"
+            else:
+                i["rx"], i["sets"] = "4 × 5 s at +25 lb, RPE 8", 4
+                i["notes"] = "End of the warm-up, straight into limit bouldering. Stop the hangs if a set hits RPE 9"
+        elif i["key"] == "limit-bouldering":
+            i["notes"] = ("≈15 hard attempts. " + ("Include 1–2 dynamic / coordination problems. " if who == "Tom" else "")
+                          + (i["notes"] or ""))
+        elif i["block"] == "Core":
+            i["notes"] = "Do in the hang rests"
+
+    rest = lambda d, s: dict(json.loads(json.dumps(sun)), day=d, id="w2-rest-" + d, summary=s)
+    wk["days"] = [home, lift_a, pe, rest("tue", "Rest"), limit, lift_b, rest("fri", "Rest (Christmas)")]
+    wk["note"] = ("This week only (Dec 19–25): home session Sat, heavy lift Sun, power endurance Mon, "
+                  "rest Tue, limit Wed, lighter lift Thu, rest Fri.")
+    return weeks
+
+
 def to_md(name, weeks):
     lines = [f"# {name} — 4-week plan", "",
              "Generated by `plan/build_plans.py` from `resources/tom_4_week_checklist.xlsx`. "
@@ -202,7 +305,8 @@ def to_md(name, weeks):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tom = read_tom()
-    erin = erin_from_tom(tom)
+    erin = custom_week2(erin_from_tom(tom), "Erin")
+    tom = custom_week2(tom, "Tom")
     for name, weeks in (("Tom", tom), ("Erin", erin)):
         data = {"climber": name, "source": XLSX.name, "weeks": weeks}
         (OUT / f"{name.lower()}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))

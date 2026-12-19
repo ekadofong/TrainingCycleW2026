@@ -119,60 +119,30 @@ _Same days/gyms as Tom. Emphasis: climbing first; short half-crimp board work (D
 
 ## Week 2 — Build Capacity
 
-_Same days/gyms as Tom. Emphasis: climbing first; short half-crimp board work (Day 1 max hangs at the end of the warm-up, Day 6 repeaters after routes). Power endurance: Day 4 4×4s, Day 6 routes. Route reading: Days 2 and 6. If finger soreness ≥3/10, Tue becomes reading + 2 moderate routes._
+_This week only (Dec 19–25): home session Sat, heavy lift Sun, power endurance Mon, rest Tue, limit Wed, lighter lift Thu, rest Fri._
 
-### Day 1 — Fingers / limit bouldering
+### Day 1 — Home: 10:5 repeaters + core + mobility
 
-- **Cardio: bike or brisk walk**: 8–10 min, easy conversational pace
-- **Shoulders, wrists, hip movement**: 5 min gentle dynamic preparation
-- **Easy boulders + progressive hangs**: 12–15 min, including 3–5 ramp-up hangs
-- **Max hangs — 15 mm, strict half crimp**: 4 × 5 s near +15 lb; repeat clean work — Last part of the warm-up, straight into limit bouldering. ~10 min total; no failure
-- **Limit bouldering**: 3–4 problems; 2–4 quality attempts each — Rest 3–5 min; stop if quality falls
-- **Elevated L-sit — hands on blocks**: 4 × 10–15 s — Use raised hands; floor pike lifts/V-sits are not programmed
+- **Arm circles, band pull-aparts, scap pulls**: 5 min
+- **Build-up hangs**: 3–4 easy hangs, building to the working load
+- **Repeaters — SMALL edge / HALF CRIMP**: 2 × 6 reps at 10 s ON / 5 s OFF — Home board. Skip if finger soreness ≥3/10. ≈ 35 lb off: feet on a chair with a bathroom scale under them reading ~35 lb, or a pulley with a 30–35 lb kettlebell. Last rep RPE 6–7
+- **Elevated L-sit — hands on blocks**: 4 × 10–15 s — Hands on two chairs or stacked books. Do in the repeater rests
 - **Supported seated knee lifts**: 3 × 9/side; 2-s pause — Sit high on firm bench; use hands; do not lean back
-- **Supported 90/90 hip switches**: 2 × 10
+- **Supported 90/90 switches**: 2 × 10 — Comfortable/restorative; no maximal effort
 - **Supported Cossack squats**: 2 × 6/side
-- **Half-kneeling hip flexor stretch**: 2 × 40 s/side
-- **Thoracic rotations**: 2 × 8/side
-- **Supported deep squat hold**: 2 × 45 s
-- **Wall slides**: 2 × 10
-- **Supine supported hamstring stretch**: 2 × 45 s/side
+- **Supported high-step holds**: 2 × 15 s/side — Comfortable/restorative; no maximal effort
+- **Hip flexor stretch**: 2 × 45 s/side — Comfortable/restorative; no maximal effort
 
-### Day 2 — Route reading + onsight attempts (share the rope with Tom)
-
-- **Cardio: bike or walk**: 5–8 min easy
-- **Climbing progression**: 10–15 min very easy climbing / movement
-- **Read & predict before each route**: 2–3 min from the ground: clips, rests, crux hand/foot sequence — After the route, rate how much of the read was right (0–10) in notes
-- **Onsight / flash attempts**: 4 routes near max onsight grade — 8–10 min rest; climb while Tom rests — swap belays
-- **Hip CARs**: 2 × 5/side — Do not force upright floor sitting
-- **Supported 90/90 switches**: 3 × 8 — Do not force upright floor sitting
-- **Supported 90/90 lift-offs**: 3 × 6/side — Do not force upright floor sitting
-- **Supported Cossack squats**: 3 × 8/side — Do not force upright floor sitting
-- **Active high-step holds**: 3 × 15 s/side — Do not force upright floor sitting
-- **Half-kneeling hip flexor stretch**: 2 × 45 s/side — Do not force upright floor sitting
-- **Adductor rock-backs**: 2 × 10 — Do not force upright floor sitting
-- **Quadruped hip rock-backs**: 3 × 10 — Do not force upright floor sitting
-- **Supported deep squat hold**: 2 × 60 s — Do not force upright floor sitting
-- **Supine active straight-leg raises**: 2 × 8/side — Do not force upright floor sitting
-- **Supported seated pelvic tilts**: 2 × 10 — Do not force upright floor sitting
-- **Supported upright sitting holds**: 3 × 20–30 s — Do not force upright floor sitting
-- **Thoracic rotations**: 2 × 10/side — Do not force upright floor sitting
-- **Supported frog stretch**: 2 × 45 s — Do not force upright floor sitting
-- **Supine hamstring stretch**: 2 × 45 s/side — Do not force upright floor sitting
-- **Supported front-split progression**: 2 × 30 s/side — Do not force upright floor sitting
-
-### Day 3 — Pulling + RDLs
+### Day 2 — Lift A — heavy (incl. one-arm work)
 
 - **Cardio: stationary bike**: 8–10 min easy
 - **Scapular activation + progressive pull-ups/RDLs**: ~10 min, several lighter sets
 - **Weighted pull-ups / chin-ups**: 4 × 5 @ week 1 load if clean — Rest 3–4 min; controlled full usable range, 1–2 reps reserve
 - **Assisted deep one-arm chin-ups**: 3 × 2–3/arm — Focus 90° to deep flexion; stop if elbow discomfort
-- **Chest-supported rows**: 4 × 8–10, RPE 7–8
+- **Single-arm dumbbell rows**: 4 × 8–10, RPE 7–8 — Instead of chest-supported rows (that bench was too short). Last week 30 lb
 - **Romanian deadlifts**: 3 × 6–8, RPE 6–7 IF appropriate — Back symptoms dictate loading; clinician-guided if needed
-- **Hammer curls**: 2 × 8–10, controlled
-- **Face pulls**: 2 × 12–15
-- **Bird dogs**: 2 × 8/side
-- **Resisted high-knee drives**: 3 × 8/side; cleaner range — Avoid leaning backward / lumbar compensation
+- **Face pulls**: 2 × 12–15 — Do these in the pull-up rests; lighter than last week (20 lb was RPE 10)
+- **Resisted high-knee drives**: 3 × 8/side; cleaner range — Lighter band than last week, so you can hold each rep 2 s at the top
 - **Hip CARs**: 2 × 4/side
 - **Supported 90/90 switches**: 2 × 8
 - **Adductor rock-backs**: 2 × 10
@@ -181,53 +151,59 @@ _Same days/gyms as Tom. Emphasis: climbing first; short half-crimp board work (D
 - **Shoulder CARs**: 2 × 5/side
 - **Wall slides**: 2 × 10
 
-### Day 4 — 4×4s (power endurance)
+### Day 3 — Power endurance — ropes or 4×4s
 
 - **Cardio: easy bike**: 8–10 min easy
 - **Dynamic shoulders + easy boulders**: 12–15 min progression
-- **4×4s — boulders 3–4 grades below max**: 4 sets — Use Tom's warm-up/dynamic problems where grades overlap; stop on ≥2 falls in a set
-- **Dynamic moves with Tom** *(optional)*: A few deadpoints / coordination attempts — Only if fresh after 4×4s
-- **Hip CARs**: 2 × 4/side
-- **Supported 90/90 switches**: 2 × 10
-- **Cossack squats**: 2 × 6/side
-- **Hip flexor stretch**: 2 × 40 s/side
-- **Shoulder CARs**: 2 × 5/side
-- **Thoracic rotations**: 2 × 8/side
-- **Wall slides**: 2 × 10
-
-### Day 5 — 45–50 min recovery mobility
-
-- **Easy bike or brisk walk** *(optional)*: 20–30 min; talk-test pace — Recovery conditioning; do not fatigue for Saturday
-- **Hip CARs**: 2 × 5/side — Comfortable/restorative; no maximal effort
-- **Supported 90/90 switches**: 2 × 10 — Comfortable/restorative; no maximal effort
-- **Supported seated pelvic tilts**: 2 × 10 — Comfortable/restorative; no maximal effort
-- **Supported upright sitting holds**: 3 × 20–30 s — Comfortable/restorative; no maximal effort
-- **Adductor rock-backs**: 2 × 10 — Comfortable/restorative; no maximal effort
-- **Supported high-step holds**: 2 × 15 s/side — Comfortable/restorative; no maximal effort
-- **Thoracic extension over foam roller**: 2 × 8 — Comfortable/restorative; no maximal effort
-- **Quadruped thoracic rotations**: 2 × 10/side — Comfortable/restorative; no maximal effort
-- **Wall slides**: 2 × 12 — Comfortable/restorative; no maximal effort
-- **Shoulder CARs**: 2 × 5/side — Comfortable/restorative; no maximal effort
-- **Gentle lat stretch**: 2 × 45 s/side — Comfortable/restorative; no maximal effort
-- **Supported deep squat**: 2 × 60 s — Comfortable/restorative; no maximal effort
-- **Hip flexor stretch**: 2 × 45 s/side — Comfortable/restorative; no maximal effort
-- **Bench prayer stretch**: 2 × 40 s — Comfortable/restorative; no maximal effort
-
-### Day 6 — Route reading + hard routes + 10:5 repeaters
-
-- **Cardio: easy bike or walk**: 5–8 min
-- **Very easy routes / climbing progression**: 10–15 min, including first easy route
 - **Read & predict before each route**: 2–3 min from the ground: clips, rests, crux hand/foot sequence — After the route, rate how much of the read was right (0–10) in notes
-- **Hard routes (route power endurance)**: 4 hard routes, RPE 8; 8–10 min rest — Alternate with Tom's easy routes — one climbs, the other belays
-- **Repeaters — SMALL edge / HALF CRIMP**: 3 × 6 reps at 10 s ON / 5 s OFF — After the routes, never before limit bouldering. Start ≈ −35 lb assistance; calibrate to RPE 6–7; 4–5 min between sets; no failure
-- **Density hangs** *(optional)*: Omitted this block; optional alternate another week — Do not stack on full-volume repeaters
+- **Option A — onsight / hard routes** *(optional)*: 4 routes near max onsight — 8–10 min rest; swap belays with Tom
+- **Option B — 4×4s on the board** *(optional)*: 4 sets × 4 problems (V5–V6); 4 min between sets — Stop a set at ≥2 falls rather than grinding — Wed is limit day
 - **Supported 90/90 switches**: 2 × 8
 - **Cossack squats**: 2 × 6/side
 - **Hip flexor stretch**: 2 × 40 s/side
 - **Thoracic rotations**: 2 × 8/side
 - **Wall slides**: 2 × 10
 
-### Day 7 — Rest
+### Day 4 — Rest
+
+- **Full rest**: No scheduled climbing or lifting — Light movement/walking as desired
+- **Gentle hips / shoulders** *(optional)*: Up to 15 min, comfortable — No vigorous stretching
+
+### Day 5 — Fingers / limit bouldering
+
+- **Cardio: bike or brisk walk**: 8–10 min, easy conversational pace
+- **Shoulders, wrists, hip movement**: 5 min gentle dynamic preparation
+- **Easy boulders + progressive hangs**: 12–15 min, including 3–5 ramp-up hangs
+- **Max hangs — 15 mm, strict half crimp**: 4 × 5 s at +25 lb, RPE 8 — End of the warm-up, straight into limit bouldering. Stop the hangs if a set hits RPE 9
+- **Limit bouldering**: 3–4 problems; 2–4 quality attempts each — ≈15 hard attempts. Rest 3–5 min; stop if quality falls
+- **Elevated L-sit — hands on blocks**: 4 × 10–15 s — Do in the hang rests
+- **Supported seated knee lifts**: 3 × 9/side; 2-s pause — Do in the hang rests
+- **Supported 90/90 hip switches**: 2 × 10
+- **Supported Cossack squats**: 2 × 6/side
+- **Half-kneeling hip flexor stretch**: 2 × 40 s/side
+- **Thoracic rotations**: 2 × 8/side
+- **Supported deep squat hold**: 2 × 45 s
+- **Wall slides**: 2 × 10
+- **Supine supported hamstring stretch**: 2 × 45 s/side
+
+### Day 6 — Lift B — lighter (no one-arm work)
+
+- **Cardio: stationary bike**: 8–10 min easy
+- **Scapular activation + progressive pull-ups/RDLs**: ~10 min, several lighter sets
+- **Weighted pull-ups / chin-ups**: 3 × 5 @ week 1 load if clean — One set fewer: the day after limit bouldering. Rest 3–4 min; controlled full usable range, 1–2 reps reserve
+- **Single-arm dumbbell rows**: 4 × 8–10, RPE 7–8 — Instead of chest-supported rows (that bench was too short). Last week 30 lb
+- **Romanian deadlifts**: 3 × 6–8, RPE 6–7 IF appropriate — Back symptoms dictate loading; clinician-guided if needed
+- **Face pulls**: 2 × 12–15 — Do these in the pull-up rests; lighter than last week (20 lb was RPE 10)
+- **Resisted high-knee drives**: 3 × 8/side; cleaner range — Lighter band than last week, so you can hold each rep 2 s at the top
+- **Hip CARs**: 2 × 4/side
+- **Supported 90/90 switches**: 2 × 8
+- **Adductor rock-backs**: 2 × 10
+- **Hip flexor stretch**: 2 × 40 s/side
+- **Thoracic rotations**: 2 × 8/side
+- **Shoulder CARs**: 2 × 5/side
+- **Wall slides**: 2 × 10
+
+### Day 7 — Rest (Christmas)
 
 - **Full rest**: No scheduled climbing or lifting — Light movement/walking as desired
 - **Gentle hips / shoulders** *(optional)*: Up to 15 min, comfortable — No vigorous stretching

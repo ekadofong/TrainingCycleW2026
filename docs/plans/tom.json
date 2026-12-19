@@ -891,62 +891,54 @@
   {
    "week": 2,
    "title": "Build Capacity",
-   "note": "",
+   "note": "This week only (Dec 19–25): home session Sat, heavy lift Sun, power endurance Mon, rest Tue, limit Wed, lighter lift Thu, rest Fri.",
    "days": [
     {
-     "day": "Monday",
-     "summary": "Fingers / limit bouldering",
+     "day": "Home",
+     "id": "w2-home",
+     "summary": "Home: 10:5 repeaters + core + mobility",
      "items": [
       {
        "block": "Warm-up",
-       "name": "Cardio: bike or brisk walk",
-       "rx": "8–10 min, easy conversational pace",
+       "name": "Arm circles, band pull-aparts, scap pulls",
+       "rx": "5 min",
        "notes": "",
        "optional": false,
        "sets": null,
-       "key": "cardio-bike-or-brisk-walk"
+       "key": "arm-circles-band-pull-aparts-scap-pulls"
       },
       {
        "block": "Warm-up",
-       "name": "Shoulders, wrists, hip movement",
-       "rx": "5 min gentle dynamic preparation",
+       "name": "Build-up hangs",
+       "rx": "3–4 easy hangs, building to the working load",
        "notes": "",
        "optional": false,
        "sets": null,
-       "key": "shoulders-wrists-hip-movement"
-      },
-      {
-       "block": "Warm-up",
-       "name": "Easy boulders + progressive hangs",
-       "rx": "12–15 min, including 3–5 ramp-up hangs",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "easy-boulders-progressive-hangs"
+       "key": "build-up-hangs"
       },
       {
        "block": "Fingerboard",
-       "name": "Max hangs — 15 mm, strict half crimp",
-       "rx": "6 × 5 s near +100 lb; repeat clean work",
-       "notes": "no failure",
+       "name": "Repeaters — SMALL edge / HALF CRIMP",
+       "rx": "2 × 6 reps at 10 s ON / 5 s OFF",
+       "notes": "Home board. Skip if finger soreness ≥3/10. ≈ +25 lb of kettlebells on a harness or loading belt; adjust so the last rep is RPE 6–7",
        "optional": false,
-       "sets": 6,
-       "key": "max-hangs-15-mm-strict-half-crimp"
+       "sets": 2,
+       "key": "repeaters-small-edge-half-crimp"
       },
       {
-       "block": "Climbing",
-       "name": "Limit bouldering",
-       "rx": "3–4 problems; 2–4 quality attempts each",
-       "notes": "Rest 3–5 min; stop if quality falls",
+       "block": "Fingerboard",
+       "name": "Repeaters — MEDIUM edge / OPEN 3",
+       "rx": "2 × 6 reps at 10 s ON / 5 s OFF",
+       "notes": "Home board. Skip if finger soreness ≥3/10. Set its own load, separate from the half crimp: kettlebells on a belt; adjust so the last rep is RPE 6–7",
        "optional": false,
-       "sets": null,
-       "key": "limit-bouldering"
+       "sets": 2,
+       "key": "repeaters-medium-edge-open-3"
       },
       {
        "block": "Core",
        "name": "Elevated L-sit — hands on blocks",
        "rx": "4 × 10–15 s",
-       "notes": "Use raised hands; floor pike lifts/V-sits are not programmed",
+       "notes": "Hands on two chairs or stacked books. Do in the repeater rests",
        "optional": false,
        "sets": null,
        "key": "elevated-l-sit-hands-on-blocks"
@@ -961,16 +953,16 @@
        "key": "supported-seated-knee-lifts"
       },
       {
-       "block": "Mobility · 20–25 min",
-       "name": "Supported 90/90 hip switches",
+       "block": "Mobility · 10–15 min",
+       "name": "Supported 90/90 switches",
        "rx": "2 × 10",
-       "notes": "",
+       "notes": "Comfortable/restorative; no maximal effort",
        "optional": false,
        "sets": null,
-       "key": "supported-90-90-hip-switches"
+       "key": "supported-90-90-switches"
       },
       {
-       "block": "Mobility · 20–25 min",
+       "block": "Mobility · 10–15 min",
        "name": "Supported Cossack squats",
        "rx": "2 × 6/side",
        "notes": "",
@@ -979,232 +971,29 @@
        "key": "supported-cossack-squats"
       },
       {
-       "block": "Mobility · 20–25 min",
-       "name": "Half-kneeling hip flexor stretch",
-       "rx": "2 × 40 s/side",
-       "notes": "",
+       "block": "Mobility · 10–15 min",
+       "name": "Supported high-step holds",
+       "rx": "2 × 15 s/side",
+       "notes": "Comfortable/restorative; no maximal effort",
        "optional": false,
        "sets": null,
-       "key": "half-kneeling-hip-flexor-stretch"
+       "key": "supported-high-step-holds"
       },
       {
-       "block": "Mobility · 20–25 min",
-       "name": "Thoracic rotations",
-       "rx": "2 × 8/side",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "thoracic-rotations"
-      },
-      {
-       "block": "Mobility · 20–25 min",
-       "name": "Supported deep squat hold",
-       "rx": "2 × 45 s",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "supported-deep-squat-hold"
-      },
-      {
-       "block": "Mobility · 20–25 min",
-       "name": "Wall slides",
-       "rx": "2 × 10",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "wall-slides"
-      },
-      {
-       "block": "Mobility · 20–25 min",
-       "name": "Supine supported hamstring stretch",
+       "block": "Mobility · 10–15 min",
+       "name": "Hip flexor stretch",
        "rx": "2 × 45 s/side",
-       "notes": "",
+       "notes": "Comfortable/restorative; no maximal effort",
        "optional": false,
        "sets": null,
-       "key": "supine-supported-hamstring-stretch"
+       "key": "hip-flexor-stretch"
       }
      ]
     },
     {
-     "day": "Tuesday",
-     "summary": "Easy ropes + 60–65 min mobility",
-     "items": [
-      {
-       "block": "Warm-up",
-       "name": "Cardio: bike or walk",
-       "rx": "5–8 min easy",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "cardio-bike-or-walk"
-      },
-      {
-       "block": "Warm-up",
-       "name": "Climbing progression",
-       "rx": "10–15 min very easy climbing / movement",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "climbing-progression"
-      },
-      {
-       "block": "Ropes",
-       "name": "Easy aerobic route climbing",
-       "rx": "4–5 routes; ~15–20 min on wall",
-       "notes": "RPE 3–4, minimal pump, 3–5 min rest; practice feet, clipping, shakes",
-       "optional": false,
-       "sets": null,
-       "key": "easy-aerobic-route-climbing"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Hip CARs",
-       "rx": "2 × 5/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "hip-cars"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported 90/90 switches",
-       "rx": "3 × 8",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-90-90-switches"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported 90/90 lift-offs",
-       "rx": "3 × 6/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-90-90-lift-offs"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported Cossack squats",
-       "rx": "3 × 8/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-cossack-squats"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Active high-step holds",
-       "rx": "3 × 15 s/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "active-high-step-holds"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Half-kneeling hip flexor stretch",
-       "rx": "2 × 45 s/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "half-kneeling-hip-flexor-stretch"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Adductor rock-backs",
-       "rx": "2 × 10",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "adductor-rock-backs"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Quadruped hip rock-backs",
-       "rx": "3 × 10",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "quadruped-hip-rock-backs"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported deep squat hold",
-       "rx": "2 × 60 s",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-deep-squat-hold"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supine active straight-leg raises",
-       "rx": "2 × 8/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supine-active-straight-leg-raises"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported seated pelvic tilts",
-       "rx": "2 × 10",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-seated-pelvic-tilts"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported upright sitting holds",
-       "rx": "3 × 20–30 s",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-upright-sitting-holds"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Thoracic rotations",
-       "rx": "2 × 10/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "thoracic-rotations"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported frog stretch",
-       "rx": "2 × 45 s",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-frog-stretch"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supine hamstring stretch",
-       "rx": "2 × 45 s/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supine-hamstring-stretch"
-      },
-      {
-       "block": "Mobility · 60–65 min",
-       "name": "Supported front-split progression",
-       "rx": "2 × 30 s/side",
-       "notes": "Do not force upright floor sitting",
-       "optional": false,
-       "sets": null,
-       "key": "supported-front-split-progression"
-      }
-     ]
-    },
-    {
-     "day": "Wednesday",
-     "summary": "Pulling + RDLs",
+     "day": "Lift A",
+     "id": "w2-lift-a",
+     "summary": "Lift A — heavy (incl. one-arm work)",
      "items": [
       {
        "block": "Warm-up",
@@ -1237,7 +1026,7 @@
        "block": "Strength",
        "name": "Assisted deep one-arm chin-ups",
        "rx": "3 × 2–3/arm",
-       "notes": "Focus 90° to deep flexion; stop if elbow discomfort",
+       "notes": "More assistance than last week (it was RPE 9.5–10): aim for RPE 8. Focus 90° to deep flexion; stop if elbow discomfort",
        "optional": false,
        "sets": 3,
        "key": "assisted-deep-one-arm-chin-ups"
@@ -1262,30 +1051,12 @@
       },
       {
        "block": "Strength",
-       "name": "Hammer curls",
-       "rx": "2 × 8–10, controlled",
-       "notes": "",
-       "optional": false,
-       "sets": 2,
-       "key": "hammer-curls"
-      },
-      {
-       "block": "Strength",
        "name": "Face pulls",
        "rx": "2 × 12–15",
-       "notes": "",
+       "notes": "Do these in the pull-up rests",
        "optional": false,
        "sets": 2,
        "key": "face-pulls"
-      },
-      {
-       "block": "Trunk",
-       "name": "Bird dogs",
-       "rx": "2 × 8/side",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "bird-dogs"
       },
       {
        "block": "Hip flexion",
@@ -1362,8 +1133,9 @@
      ]
     },
     {
-     "day": "Thursday",
-     "summary": "Dynamic bouldering",
+     "day": "Power endurance",
+     "id": "w2-pe",
+     "summary": "Power endurance — ropes or 4×4s",
      "items": [
       {
        "block": "Warm-up",
@@ -1384,322 +1156,22 @@
        "key": "dynamic-shoulders-easy-boulders"
       },
       {
-       "block": "Power",
-       "name": "Velocity pulls — supported 20–25 mm",
-       "rx": "Optional 4 × 1–2 s singles",
-       "notes": "Preload gently; stop if pulling fatigue from Wed",
-       "optional": true,
-       "sets": null,
-       "key": "velocity-pulls-supported-20-25-mm"
-      },
-      {
-       "block": "Climbing",
-       "name": "Deadpoints",
-       "rx": "3 × 3 controlled",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "deadpoints"
-      },
-      {
-       "block": "Climbing",
-       "name": "Coordination movements",
-       "rx": "2 × 3 attempts",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "coordination-movements"
-      },
-      {
-       "block": "Climbing",
-       "name": "Dynamic boulders",
-       "rx": "2–3 problems × 2–3 attempts",
-       "notes": "Scale intensity after Wednesday; do not grind",
-       "optional": false,
-       "sets": null,
-       "key": "dynamic-boulders"
-      },
-      {
-       "block": "Technique",
-       "name": "On-wall high-step + rock-over drills",
-       "rx": "3 × 4/side",
-       "notes": "Safe easy terrain; prioritize controlled foot placement",
-       "optional": false,
-       "sets": null,
-       "key": "on-wall-high-step-rock-over-drills"
-      },
-      {
-       "block": "Mobility · 20 min",
-       "name": "Hip CARs",
-       "rx": "2 × 4/side",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "hip-cars"
-      },
-      {
-       "block": "Mobility · 20 min",
-       "name": "Supported 90/90 switches",
-       "rx": "2 × 10",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "supported-90-90-switches"
-      },
-      {
-       "block": "Mobility · 20 min",
-       "name": "Cossack squats",
-       "rx": "2 × 6/side",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "cossack-squats"
-      },
-      {
-       "block": "Mobility · 20 min",
-       "name": "Hip flexor stretch",
-       "rx": "2 × 40 s/side",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "hip-flexor-stretch"
-      },
-      {
-       "block": "Mobility · 20 min",
-       "name": "Shoulder CARs",
-       "rx": "2 × 5/side",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "shoulder-cars"
-      },
-      {
-       "block": "Mobility · 20 min",
-       "name": "Thoracic rotations",
-       "rx": "2 × 8/side",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "thoracic-rotations"
-      },
-      {
-       "block": "Mobility · 20 min",
-       "name": "Wall slides",
-       "rx": "2 × 10",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "wall-slides"
-      }
-     ]
-    },
-    {
-     "day": "Friday",
-     "summary": "45–50 min recovery mobility",
-     "items": [
-      {
-       "block": "Easy cardio",
-       "name": "Easy bike or brisk walk",
-       "rx": "20–30 min; talk-test pace",
-       "notes": "Recovery conditioning; do not fatigue for Saturday",
-       "optional": true,
-       "sets": null,
-       "key": "easy-bike-or-brisk-walk"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Hip CARs",
-       "rx": "2 × 5/side",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "hip-cars"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Supported 90/90 switches",
-       "rx": "2 × 10",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "supported-90-90-switches"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Supported seated pelvic tilts",
-       "rx": "2 × 10",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "supported-seated-pelvic-tilts"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Supported upright sitting holds",
-       "rx": "3 × 20–30 s",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "supported-upright-sitting-holds"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Adductor rock-backs",
-       "rx": "2 × 10",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "adductor-rock-backs"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Supported high-step holds",
-       "rx": "2 × 15 s/side",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "supported-high-step-holds"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Thoracic extension over foam roller",
-       "rx": "2 × 8",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "thoracic-extension-over-foam-roller"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Quadruped thoracic rotations",
-       "rx": "2 × 10/side",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "quadruped-thoracic-rotations"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Wall slides",
-       "rx": "2 × 12",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "wall-slides"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Shoulder CARs",
-       "rx": "2 × 5/side",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "shoulder-cars"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Gentle lat stretch",
-       "rx": "2 × 45 s/side",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "gentle-lat-stretch"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Supported deep squat",
-       "rx": "2 × 60 s",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "supported-deep-squat"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Hip flexor stretch",
-       "rx": "2 × 45 s/side",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "hip-flexor-stretch"
-      },
-      {
-       "block": "Mobility · 45–50 min",
-       "name": "Bench prayer stretch",
-       "rx": "2 × 40 s",
-       "notes": "Comfortable/restorative; no maximal effort",
-       "optional": false,
-       "sets": null,
-       "key": "bench-prayer-stretch"
-      }
-     ]
-    },
-    {
-     "day": "Saturday",
-     "summary": "Easy ropes + 10:5 repeaters",
-     "items": [
-      {
-       "block": "Warm-up",
-       "name": "Cardio: easy bike or walk",
-       "rx": "5–8 min",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "cardio-easy-bike-or-walk"
-      },
-      {
-       "block": "Warm-up",
-       "name": "Very easy routes / climbing progression",
-       "rx": "10–15 min, including first easy route",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "very-easy-routes-climbing-progression"
-      },
-      {
        "block": "Ropes",
-       "name": "Easy endurance routes",
-       "rx": "4–5 comfortable routes total, RPE 3–4",
-       "notes": "If paired in week 3: 1–2 min between routes, 5–7 min between pairs; no failure",
-       "optional": false,
-       "sets": null,
-       "key": "easy-endurance-routes"
-      },
-      {
-       "block": "Technique",
-       "name": "High-foot placement + rock-over",
-       "rx": "2 × 4/side; easy terrain",
-       "notes": "",
-       "optional": false,
-       "sets": null,
-       "key": "high-foot-placement-rock-over"
-      },
-      {
-       "block": "Fingerboard",
-       "name": "Repeaters — SMALL edge / HALF CRIMP",
-       "rx": "3 × 6 reps at 10 s ON / 5 s OFF",
-       "notes": "4–5 min between sets; RPE ~6–7 initially",
-       "optional": false,
-       "sets": 3,
-       "key": "repeaters-small-edge-half-crimp"
-      },
-      {
-       "block": "Fingerboard",
-       "name": "Repeaters — MEDIUM edge / OPEN 3",
-       "rx": "3 × 6 reps at 10 s ON / 5 s OFF",
-       "notes": "Use separate load; 4–5 min between sets; no failure",
-       "optional": false,
-       "sets": 3,
-       "key": "repeaters-medium-edge-open-3"
-      },
-      {
-       "block": "Fingerboard",
-       "name": "Density hangs",
-       "rx": "Omitted this block; optional alternate another week",
-       "notes": "Do not stack on full-volume repeaters",
+       "name": "Option A — hard routes",
+       "rx": "4 routes at 5.12c–13a, hard but sendable",
+       "notes": "15–20 min rest between routes. Ropes if you can get on them",
        "optional": true,
        "sets": null,
-       "key": "density-hangs"
+       "key": "option-a-hard-routes"
+      },
+      {
+       "block": "Climbing",
+       "name": "Option B — 4×4s on the board",
+       "rx": "4 sets × 4 problems (V5–V6); 4 min between sets",
+       "notes": "Stop a set at ≥2 falls rather than grinding — Wed is limit day",
+       "optional": true,
+       "sets": null,
+       "key": "option-b-4-4s-on-the-board"
       },
       {
        "block": "Mobility · 15 min",
@@ -1749,7 +1221,7 @@
      ]
     },
     {
-     "day": "Sunday",
+     "day": "tue",
      "summary": "Rest",
      "items": [
       {
@@ -1770,7 +1242,299 @@
        "sets": null,
        "key": "gentle-hips-shoulders"
       }
+     ],
+     "id": "w2-rest-tue"
+    },
+    {
+     "day": "Monday",
+     "summary": "Fingers / limit bouldering",
+     "items": [
+      {
+       "block": "Warm-up",
+       "name": "Cardio: bike or brisk walk",
+       "rx": "8–10 min, easy conversational pace",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "cardio-bike-or-brisk-walk"
+      },
+      {
+       "block": "Warm-up",
+       "name": "Shoulders, wrists, hip movement",
+       "rx": "5 min gentle dynamic preparation",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "shoulders-wrists-hip-movement"
+      },
+      {
+       "block": "Warm-up",
+       "name": "Easy boulders + progressive hangs",
+       "rx": "12–15 min, including 3–5 ramp-up hangs",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "easy-boulders-progressive-hangs"
+      },
+      {
+       "block": "Fingerboard",
+       "name": "Max hangs — 15 mm, strict half crimp",
+       "rx": "4 × 5 s",
+       "notes": "End of the warm-up. No added load if finger soreness is still ≥3/10",
+       "optional": false,
+       "sets": 4,
+       "key": "max-hangs-15-mm-strict-half-crimp"
+      },
+      {
+       "block": "Climbing",
+       "name": "Limit bouldering",
+       "rx": "3–4 problems; 2–4 quality attempts each",
+       "notes": "≈15 hard attempts. Include 1–2 dynamic / coordination problems. Rest 3–5 min; stop if quality falls",
+       "optional": false,
+       "sets": null,
+       "key": "limit-bouldering"
+      },
+      {
+       "block": "Core",
+       "name": "Elevated L-sit — hands on blocks",
+       "rx": "4 × 10–15 s",
+       "notes": "Do in the hang rests",
+       "optional": false,
+       "sets": null,
+       "key": "elevated-l-sit-hands-on-blocks"
+      },
+      {
+       "block": "Core",
+       "name": "Supported seated knee lifts",
+       "rx": "3 × 9/side; 2-s pause",
+       "notes": "Do in the hang rests",
+       "optional": false,
+       "sets": null,
+       "key": "supported-seated-knee-lifts"
+      },
+      {
+       "block": "Mobility · 20–25 min",
+       "name": "Supported 90/90 hip switches",
+       "rx": "2 × 10",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "supported-90-90-hip-switches"
+      },
+      {
+       "block": "Mobility · 20–25 min",
+       "name": "Supported Cossack squats",
+       "rx": "2 × 6/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "supported-cossack-squats"
+      },
+      {
+       "block": "Mobility · 20–25 min",
+       "name": "Half-kneeling hip flexor stretch",
+       "rx": "2 × 40 s/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "half-kneeling-hip-flexor-stretch"
+      },
+      {
+       "block": "Mobility · 20–25 min",
+       "name": "Thoracic rotations",
+       "rx": "2 × 8/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "thoracic-rotations"
+      },
+      {
+       "block": "Mobility · 20–25 min",
+       "name": "Supported deep squat hold",
+       "rx": "2 × 45 s",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "supported-deep-squat-hold"
+      },
+      {
+       "block": "Mobility · 20–25 min",
+       "name": "Wall slides",
+       "rx": "2 × 10",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "wall-slides"
+      },
+      {
+       "block": "Mobility · 20–25 min",
+       "name": "Supine supported hamstring stretch",
+       "rx": "2 × 45 s/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "supine-supported-hamstring-stretch"
+      }
+     ],
+     "id": "w2-limit"
+    },
+    {
+     "day": "Lift B",
+     "id": "w2-lift-b",
+     "summary": "Lift B — lighter (no one-arm work)",
+     "items": [
+      {
+       "block": "Warm-up",
+       "name": "Cardio: stationary bike",
+       "rx": "8–10 min easy",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "cardio-stationary-bike"
+      },
+      {
+       "block": "Warm-up",
+       "name": "Scapular activation + progressive pull-ups/RDLs",
+       "rx": "~10 min, several lighter sets",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "scapular-activation-progressive-pull-ups-rdls"
+      },
+      {
+       "block": "Strength",
+       "name": "Weighted pull-ups / chin-ups",
+       "rx": "3 × 5 @ +45 lb if week 1 clean",
+       "notes": "One set fewer: the day after limit bouldering. Rest 3–4 min; controlled full usable range, 1–2 reps reserve",
+       "optional": false,
+       "sets": 3,
+       "key": "weighted-pull-ups-chin-ups"
+      },
+      {
+       "block": "Strength",
+       "name": "Chest-supported rows",
+       "rx": "4 × 8–10, RPE 7–8",
+       "notes": "",
+       "optional": false,
+       "sets": 4,
+       "key": "chest-supported-rows"
+      },
+      {
+       "block": "Strength",
+       "name": "Romanian deadlifts",
+       "rx": "3 × 6–8, RPE 6–7 IF appropriate",
+       "notes": "Back symptoms dictate loading; clinician-guided if needed",
+       "optional": false,
+       "sets": 3,
+       "key": "romanian-deadlifts"
+      },
+      {
+       "block": "Strength",
+       "name": "Face pulls",
+       "rx": "2 × 12–15",
+       "notes": "Do these in the pull-up rests",
+       "optional": false,
+       "sets": 2,
+       "key": "face-pulls"
+      },
+      {
+       "block": "Hip flexion",
+       "name": "Resisted high-knee drives",
+       "rx": "3 × 8/side; cleaner range",
+       "notes": "Avoid leaning backward / lumbar compensation",
+       "optional": false,
+       "sets": null,
+       "key": "resisted-high-knee-drives"
+      },
+      {
+       "block": "Mobility · 20 min",
+       "name": "Hip CARs",
+       "rx": "2 × 4/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "hip-cars"
+      },
+      {
+       "block": "Mobility · 20 min",
+       "name": "Supported 90/90 switches",
+       "rx": "2 × 8",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "supported-90-90-switches"
+      },
+      {
+       "block": "Mobility · 20 min",
+       "name": "Adductor rock-backs",
+       "rx": "2 × 10",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "adductor-rock-backs"
+      },
+      {
+       "block": "Mobility · 20 min",
+       "name": "Hip flexor stretch",
+       "rx": "2 × 40 s/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "hip-flexor-stretch"
+      },
+      {
+       "block": "Mobility · 20 min",
+       "name": "Thoracic rotations",
+       "rx": "2 × 8/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "thoracic-rotations"
+      },
+      {
+       "block": "Mobility · 20 min",
+       "name": "Shoulder CARs",
+       "rx": "2 × 5/side",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "shoulder-cars"
+      },
+      {
+       "block": "Mobility · 20 min",
+       "name": "Wall slides",
+       "rx": "2 × 10",
+       "notes": "",
+       "optional": false,
+       "sets": null,
+       "key": "wall-slides"
+      }
      ]
+    },
+    {
+     "day": "fri",
+     "summary": "Rest (Christmas)",
+     "items": [
+      {
+       "block": "Recovery",
+       "name": "Full rest",
+       "rx": "No scheduled climbing or lifting",
+       "notes": "Light movement/walking as desired",
+       "optional": false,
+       "sets": null,
+       "key": "full-rest"
+      },
+      {
+       "block": "Mobility",
+       "name": "Gentle hips / shoulders",
+       "rx": "Up to 15 min, comfortable",
+       "notes": "No vigorous stretching",
+       "optional": true,
+       "sets": null,
+       "key": "gentle-hips-shoulders"
+      }
+     ],
+     "id": "w2-rest-fri"
     }
    ]
   },

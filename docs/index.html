@@ -178,11 +178,14 @@ function didWorkout(c, date) {
   return day.items.some(i => i.block !== "Warm-up" && r.items[i.key] &&
     (r.items[i.key].done || (r.items[i.key].sets || []).some(s => s && s.done)));
 }
-// Date (within today and the 6 days before) this climber last did plan Day n, or null.
-function doneRecently(c, n, today) {
+// Which workout a slot is: custom weeks give their days an id; otherwise the plan day number.
+function workoutId(c, slot) { const { day } = planDay(c, slot); return (day && day.id) || `d${slot.day}`; }
+// Date (within today and the 6 days before) this climber last did this workout, or null.
+function doneRecently(c, slot, today) {
+  const id = workoutId(c, slot);
   for (let i = 0; i < 7; i++) {
     const d = addDays(today, -i);
-    if (slotOf(c, d).day === n && didWorkout(c, d)) return d;
+    if (workoutId(c, slotOf(c, d)) === id && didWorkout(c, d)) return d;
   }
   return null;
 }
@@ -293,7 +296,7 @@ function renderLanding(main) {
   for (let i = 0; i < 7; i++) {
     const date = addDays(today, i), slot = scheduledSlot(date), { day } = planDay(c, slot);
     if (!day) continue;
-    rows.push({ date, slot, day, done: doneRecently(c, slot.day, today) });
+    rows.push({ date, slot, day, done: doneRecently(c, slot, today) });
   }
   let sel = null;
   if (current) sel = rows.findIndex(r => r.slot.week === current.week && r.slot.day === current.day);
