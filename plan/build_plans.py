@@ -213,11 +213,11 @@ def custom_week2(weeks, who):
     mon, wed, thu, fri, sat, sun = src[0], src[2], src[3], src[4], src[5], src[6]
     is_ = lambda *ks: (lambda i: i["key"].startswith(ks))
 
-    # Day 1, Sat 19 — home
+    # Revised Dec 20 (they rested Sat 19): PE + repeaters Sun, Lift A Mon, home core/mobility Tue.
     reps = _pick(sat, is_("repeaters"))
     for i in reps:
         i["rx"], i["sets"] = "2 × 6 reps at 10 s ON / 5 s OFF", 2
-        i["notes"] = ("Home board. Skip if finger soreness ≥3/10. " +
+        i["notes"] = ("After the routes / 4×4s, 4–5 min between sets. Skip if finger soreness ≥3/10. " +
                       (("≈ +25 lb of kettlebells on a harness or loading belt" if "half" in i["key"] else
                         "Set its own load, separate from the half crimp: kettlebells on a belt")
                        + "; adjust so the last rep is RPE 6–7"
@@ -227,18 +227,21 @@ def custom_week2(weeks, who):
     core = _pick(mon, lambda i: i["block"] == "Core")
     for i in core:
         if i["key"].startswith("elevated-l-sit"):
-            i["notes"] = "Hands on two chairs or stacked books. Do in the repeater rests"
+            i["notes"] = "Hands on two chairs or stacked books"
     mob = (_pick(fri, is_("supported-90-90-switches")) + _pick(mon, is_("supported-cossack-squats")) +
            _pick(fri, is_("supported-high-step-holds", "hip-flexor-stretch")))
     for i in mob:
         i["block"] = "Mobility · 10–15 min"
-    home = {"day": "Home", "id": "w2-home", "summary": "Home: 10:5 repeaters + core + mobility", "items": [
-        item("Warm-up", "Arm circles, band pull-aparts, scap pulls", "5 min"),
-        item("Warm-up", "Build-up hangs", "3–4 easy hangs, building to the working load"),
-    ] + reps + core + mob}
+    home = {"day": "Home", "id": "w2-home", "summary": "Home: core + mobility (no fingers)",
+            "items": json.loads(json.dumps(core)) + mob}
 
     lift_a = {"day": "Lift A", "id": "w2-lift-a", "summary": "Lift A — heavy (incl. one-arm work)",
               "items": _strength(wed, who, one_arm=True)}
+    lift_core = json.loads(json.dumps(core))
+    for i in lift_core:
+        i["notes"] = "Do in the RDL rests"
+    n_mob = sum(1 for i in lift_a["items"] if i["block"].startswith("Mobility"))
+    lift_a["items"][len(lift_a["items"]) - n_mob:len(lift_a["items"]) - n_mob] = lift_core
     lift_b = {"day": "Lift B", "id": "w2-lift-b", "summary": "Lift B — lighter (no one-arm work)",
               "items": _strength(wed, who, one_arm=False)}
     for i in lift_b["items"]:
@@ -253,12 +256,12 @@ def custom_week2(weeks, who):
     else:
         ropes = [dict(READING), item("Ropes", "Option A — onsight / hard routes", "4 routes near max onsight",
                                      "8–10 min rest; swap belays with Tom", optional=True)]
-    pe = {"day": "Power endurance", "id": "w2-pe", "summary": "Power endurance — ropes or 4×4s",
+    pe = {"day": "Power endurance", "id": "w2-pe", "summary": "Power endurance (ropes or 4×4s) + 10:5 repeaters",
           "items": warm + ropes + [
               item("Climbing", "Option B — 4×4s on the board",
                    "4 sets × 4 problems (V5–V6); 4 min between sets",
                    "Stop a set at ≥2 falls rather than grinding — Wed is limit day", optional=True),
-          ] + _pick(sat, lambda i: i["block"].startswith("Mobility"))}
+          ] + reps + _pick(sat, lambda i: i["block"].startswith("Mobility"))}
 
     limit = json.loads(json.dumps(mon))
     limit.update(id="w2-limit", summary="Fingers / limit bouldering")
@@ -277,9 +280,9 @@ def custom_week2(weeks, who):
             i["notes"] = "Do in the hang rests"
 
     rest = lambda d, s: dict(json.loads(json.dumps(sun)), day=d, id="w2-rest-" + d, summary=s)
-    wk["days"] = [home, lift_a, pe, rest("tue", "Rest"), limit, lift_b, rest("fri", "Rest (Christmas)")]
-    wk["note"] = ("This week only (Dec 19–25): home session Sat, heavy lift Sun, power endurance Mon, "
-                  "rest Tue, limit Wed, lighter lift Thu, rest Fri.")
+    wk["days"] = [rest("sat", "Rest"), pe, lift_a, home, limit, lift_b, rest("fri", "Rest (Christmas)")]
+    wk["note"] = ("This week only (Dec 19–25): rest Sat, power endurance + repeaters Sun, heavy lift Mon, "
+                  "home core + mobility Tue, limit Wed, lighter lift Thu, rest Fri.")
     return weeks
 
 

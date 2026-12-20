@@ -16,7 +16,7 @@
    workout) = Sat Dec 12, 2026; days since start → week = days//7 + 1, day = days%7 + 1.
    Missed days are skipped, never pushed back. (Check the app's ⚙︎ if the start changed.)
    Week 2 (Dec 19–25) is a custom week built by `custom_week2()` in `plan/build_plans.py`:
-   home repeaters/core/mobility, Lift A (heavy), power endurance, rest, limit, Lift B (lighter),
+   rest, power endurance + repeaters, Lift A (heavy), home core/mobility, limit, Lift B (lighter),
    rest. Weeks 3–4 follow the sheet order again unless changed.
 2. Give that day's session for both climbers from `plan/*_plan.md`: shared
    structure first, then per-climber loads/notes.
