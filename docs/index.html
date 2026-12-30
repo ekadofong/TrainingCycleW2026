@@ -164,7 +164,13 @@ function weekOf(s) { return Math.floor(Math.round((parseDate(s) - parseDate(sett
 function recKey(c = settings.climber, d = viewDate) { return `${c}|${d}`; }
 // A "slot" is one plan workout: {week, day} with day 1–7 (Day 1 = the sheet's Monday workout).
 function scheduledSlot(date) { return { week: weekOf(date), day: dayIndex(date) + 1 }; }
-function slotOf(c, date) { const r = logs[`${c}|${date}`]; return (r && r.workout) || scheduledSlot(date); }
+function slotOf(c, date) {
+  const r = logs[`${c}|${date}`], w = r && r.workout;
+  // The plan was rewritten after this day was logged: point the old slot at where that session is now.
+  const m = plans[c] && plans[c].relog && plans[c].relog[date];
+  if (w && m && w.week === m.from.week && w.day === m.from.day) return m.to;
+  return w || scheduledSlot(date);
+}
 function planDay(c, slot) {
   const wk = plans[c] && plans[c].weeks.find(x => x.week === slot.week);
   return { wk, day: wk ? wk.days[slot.day - 1] : null };

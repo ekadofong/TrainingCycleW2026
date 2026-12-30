@@ -17,7 +17,10 @@
    Missed days are skipped, never pushed back. (Check the app's ⚙︎ if the start changed.)
    Week 2 (Dec 19–25) is a custom week built by `custom_week2()` in `plan/build_plans.py`:
    rest, power endurance + repeaters, Lift A (heavy), home core/mobility, limit, Lift B (lighter),
-   rest. Weeks 3–4 follow the sheet order again unless changed.
+   rest. Weeks 3–4 (`rest_of_block()`, rewritten Dec 30 after a holiday break) use the weekly
+   rhythm Tue limit, Wed Lift A, Thu home core/mobility, Fri rest, Sat hard-ARC ropes or
+   4×4s + repeaters, Sun Lift B, Mon rest. Erin's loads are lighter (fatigue). Rope sessions
+   are hard-ARC. The block ends Fri Jan 8.
 2. Give that day's session for both climbers from `plan/*_plan.md`: shared
    structure first, then per-climber loads/notes.
 3. If logs are available, apply these adjustments per climber and say why:
