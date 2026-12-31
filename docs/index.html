@@ -197,8 +197,8 @@ function doneRecently(c, slot, today) {
 }
 let forceLanding = false;
 function needsLanding() {
+  if (forceLanding) return true; // "Change workout", on any day
   if (viewDate !== todayStr()) return false;
-  if (forceLanding) return true;
   const r = logs[recKey()];
   if (!r) return true;
   if (r.workout) return false;
@@ -273,7 +273,7 @@ function render() {
   document.querySelector(".startbar")?.remove();
   if (landing) return renderLanding(main);
   const { w, n, wk, day } = dayPlan();
-  if (viewDate === todayStr()) main.append(el("button", { class: "changewo",
+  main.append(el("button", { class: "changewo",
     onclick: () => { forceLanding = true; render(); } }, "‹ Change workout"));
   if (!day) {
     main.append(el("div", { class: "card muted" }, "No plan for this date. Check the block start date in ⚙︎ settings."));
@@ -311,8 +311,8 @@ function renderLanding(main) {
 
   const fmt = s => parseDate(s).toLocaleDateString(undefined, { weekday: "short", day: "numeric" });
   const list = el("div", { class: "card land" },
-    el("h2", {}, "Choose today's workout"),
-    el("div", { class: "hint" }, "Next 7 days · greyed = done in the last 7 days"));
+    el("h2", {}, today === todayStr() ? "Choose today's workout" : `Choose the workout for ${fmt(today)}`),
+    el("div", { class: "hint" }, today === todayStr() ? "Next 7 days · greyed = done in the last 7 days" : `7 days from ${fmt(today)} · greyed = done in the 7 days up to it`));
   const btn = el("button", { onclick: () => start() }, "Start workout →");
   const draw = () => {
     list.querySelectorAll(".wo").forEach((b, i) => b.classList.toggle("sel", i === sel));
@@ -321,7 +321,7 @@ function renderLanding(main) {
   rows.forEach((r, i) => list.append(el("button", {
     class: "wo" + (r.done ? " past" : ""), onclick: () => { sel = i; draw(); } },
     el("span", { class: "rd" }),
-    el("span", { class: "dt" }, i === 0 ? ["Today", el("br"), fmt(r.date)] : fmt(r.date)),
+    el("span", { class: "dt" }, r.date === todayStr() ? ["Today", el("br"), fmt(r.date)] : fmt(r.date)),
     el("span", { class: "tt" }, r.day.summary,
       el("small", {}, `Day ${r.slot.day}` + (r.slot.week !== scheduledSlot(today).week ? ` · Week ${r.slot.week}` : ""))),
     r.done ? el("span", { class: "tag" }, `✓ done ${fmt(r.done)}`) : null)));

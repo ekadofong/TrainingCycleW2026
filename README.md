@@ -14,7 +14,9 @@ then *Share → Add to Home Screen* (iPhone) or *⋮ → Install app* (Android).
   pre-selected; anything you've done in the last 7 days is greyed (still
   selectable). Pick one and tap **Start workout**. Choosing a different workout
   is a one-off swap; the rest of the calendar doesn't move. **‹ Change workout**
-  at the top of the workout page brings the list back.
+  at the top of the workout page brings the list back, on any day: go back with
+  ‹ to fix or fill in a past day's workout (the list then shows the 7 days from
+  that date).
 - Tap the circle to check off an exercise, or **✓ All** for a whole block.
 - Loaded exercises (hangs, pull-ups, lifts) get one row per set: **− / +**
   change the load by 2.5 lb (negative = assistance), pick RPE, tick the set.
